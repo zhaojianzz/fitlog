@@ -811,6 +811,7 @@ function restore(input){
       if(confirm(`导入 ${d.importSets.length} 组训练，日期 ${days.join('、')}。这几天手机上已记的训练会被替换，饮食和身体数据不变。继续？`)){
         db.sets=db.sets.filter(x=>!days.includes(x.date)).concat(d.importSets);
         db.start=db.sets.map(x=>x.date).sort()[0];
+        if(d.importFix) Object.assign(db.fix, d.importFix); // 那几天的矫正打卡
         save(); render(); toast('已导入训练记录'); }
       return; }
     if(!Array.isArray(d.sets)||!Array.isArray(d.food)) throw new Error('不是本应用的备份文件');
