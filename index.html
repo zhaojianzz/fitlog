@@ -182,7 +182,7 @@ const PLAN = {
     {n:'辅助引体向上', lo:8, hi:12, main:true, assist:true, tip:'先沉肩再拉，手肘往裤兜方向拉；下巴微收，头不往前探'},
     {n:'坐姿绳索划船', lo:10, hi:12, tag:'体态', tip:'改善头前倾、圆肩：肩胛先往后、往下收，再拉手肘；上身不晃，腰不后仰'},
     {n:'哑铃平板卧推', lo:8, hi:12, main:true, tag:'护腰', tip:'肩胛夹紧、贴住凳子，屁股贴凳；搬哑铃上凳腰吃力，就换器械推胸'},
-    {n:'深蹲（或倒蹬／哈克）', lo:8, hi:12, main:true, tag:'护腰', tip:'腰：杠铃深蹲先停。哈克／倒蹬等腰连续 2 周不疼不麻、膝盖不疼再做，从 80–100 kg 起，只蹲到大腿和地面平行，背一直贴住靠垫'},
+    {n:'保加利亚深蹲', lo:8, hi:12, main:true, tag:'护腰', tip:'重量记单手哑铃的重量，次数记单边。先做弱的一边，另一边做同样次数。前脚站远一点，膝盖朝脚尖、不往里扣；腰放平不挺，后脚凳子别太高；每组留 2–3 个余力。膝盖内侧疼就蹲浅或减重，腰发麻马上停'},
     {n:'坐姿腿弯举', lo:10, hi:15},
     {n:'哑铃侧平举', lo:12, hi:20, tip:'用 5–7.5 kg，坐着做，慢抬慢放，不甩'},
     {n:'直杆绳索下压（可选）', lo:10, hi:15},
@@ -459,7 +459,7 @@ function viewTrain(){
   h += `<div class="sec">器械被占用？加一个替换动作</div>
     <div class="card"><div class="row"><input class="field" id="oname" placeholder="动作名，如 腿屈伸"><button class="ghost" onclick="addOther()">添加</button></div>
     <div class="chips" style="margin-top:10px">${['器械推胸','倒蹬／哈克深蹲','站姿提踵'].map(n=>`<button class="chip" onclick="addOther('${n}')">${n}</button>`).join('')}</div>
-    <div class="mut small" style="margin-top:8px">腰痛期：硬拉、深蹲先停。腰连续 2 周不疼不麻，按 哈克深蹲 → 高脚杯深蹲 → 空杆罗马尼亚硬拉 的顺序慢慢加回来</div></div>`;
+    <div class="mut small" style="margin-top:8px">腰痛期：硬拉、杠铃深蹲先停，腿用保加利亚深蹲。腰连续 2 周不疼不麻，按 哈克深蹲 → 高脚杯深蹲 → 空杆罗马尼亚硬拉 的顺序慢慢加回来</div></div>`;
   return h;
 }
 function toggleEx(i){ const n = curExs[i].n; openEx = openEx===n ? '' : n; render(); }
@@ -528,7 +528,7 @@ function viewFix(){
   ${group('warm','训练前热身 · 每次训练先做')}
   ${group('daily','每天 · 在家或工位')}
   ${group('relief','腰不舒服时 · 放松')}
-  <div class="sec">腰痛期先别做</div><div class="card">${list(['杠铃深蹲、罗马尼亚硬拉 → 换哈克深蹲／倒蹬、坐姿腿弯举','山羊挺身（背起）、站姿过头推举','俯卧腿弯举（容易翘屁股拱腰）；站姿提踵时挺肚子','卧推时大幅拱腰','趴着睡'])}</div>
+  <div class="sec">腰痛期先别做</div><div class="card">${list(['杠铃深蹲、罗马尼亚硬拉 → 换保加利亚深蹲、坐姿腿弯举','山羊挺身（背起）、站姿过头推举','俯卧腿弯举（容易翘屁股拱腰）；站姿提踵时挺肚子','卧推时大幅拱腰','趴着睡'])}</div>
   <div class="sec">平时习惯</div><div class="card">${list(['屏幕上沿和眼睛差不多高，看手机时把手机举起来','久站时一只脚踩矮台阶，两脚轮换；不挺肚子后仰','侧睡两腿夹枕头，平躺膝下垫枕头；枕头高度让头和脊柱成一条线','弯腰搬东西时先屈髋屈膝蹲下去'])}</div>
   <div class="sec">出现这些尽快就医</div><div class="card">${list(['疼痛放射到屁股、大腿或小腿，腿发麻或没力气','走一段路腿就酸胀，要停下休息才能继续','晚上躺着也疼，换姿势不缓解','大小便异常或会阴部发麻（马上去急诊）'])}</div>
   <div class="mut small" style="text-align:center;margin:4px 0 8px">以上是一般建议，不能代替医生的检查和诊断</div>`;
