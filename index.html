@@ -25,198 +25,198 @@
   --or:#ff9230;--or-t:#ffa056;--te:#00d2e0;--te-t:#3bddec;--gr:#30d158;--gr-t:#4ad968;--in:#6d7cff;--in-t:#a7aaff;
   --glass:rgba(44,44,46,.76);--edge:rgba(255,255,255,.14);--lift:0 6px 28px rgba(0,0,0,.5);}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/22px -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;
-  padding:0 0 calc(104px + env(safe-area-inset-bottom));overscroll-behavior-y:none}
-h1,h2,h3,p,em{margin:0;font-style:normal}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/20px -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;
+  padding:0 0 calc(92px + env(safe-area-inset-bottom));overscroll-behavior-y:none}
+h2,p{margin:0}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;text-align:inherit}
-button,.act{transition:transform .25s cubic-bezier(.2,.9,.3,1.2),opacity .15s}
-button:active,.act:active{transform:scale(.96);opacity:.75}
+button,.act{transition:transform .2s,opacity .15s}
+button:active,.act:active{transform:scale(.97);opacity:.7}
 :focus-visible{outline:2px solid var(--tint);outline-offset:2px}
-input,select{font:inherit;color:var(--fg)}
+input,select{font:inherit;font-size:16px;color:var(--fg)}
+input::placeholder{color:var(--faint);opacity:1}
+input::-webkit-inner-spin-button{-webkit-appearance:none}
 .num{font-variant-numeric:tabular-nums}
 .glass{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 .5px 0 var(--edge),var(--lift)}
-
-header{position:sticky;top:0;z-index:20;padding:calc(env(safe-area-inset-top) + 6px) 16px 14px;background:linear-gradient(var(--bg) 72%,transparent);pointer-events:none}
-.datebar{display:flex;align-items:center;justify-content:space-between;max-width:560px;margin:0 auto;min-height:44px}
-.datebar>*{pointer-events:auto}
-.datebar .mid{position:relative;font-size:17px;font-weight:600;padding:11px 4px}
-.datebar .mid input{position:absolute;inset:0;opacity:0;width:100%}
-.capsule{display:flex;border-radius:22px;height:44px}
-.capsule button{min-width:44px;height:44px;display:grid;place-items:center;padding:0 4px}
-.capsule .txt{padding:0 16px;font-weight:500}
-main{padding:0 16px 8px;max-width:560px;margin:0 auto}
-
-/* 一周 */
-.week{display:grid;grid-template-columns:repeat(7,1fr);margin:0 -4px 22px}
-.week button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;line-height:16px;color:var(--mut)}
-.week b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:400;color:var(--fg)}
-.week .now b{color:var(--tint);font-weight:600}
-.week .on b{background:var(--fg);color:var(--bg);font-weight:600}
-.week i{width:5px;height:5px;border-radius:50%}
-.week i.did{background:var(--c)}
-
-/* 页首一句话：这一页现在最该知道的事 */
-.lead{padding:0 4px 20px}
-.lead h1{font-size:34px;line-height:41px;font-weight:700;letter-spacing:-.4px;text-wrap:balance}
-.lead p{color:var(--mut);margin-top:4px}
-.card{background:var(--card);border-radius:26px;padding:20px;margin-bottom:12px}
-.card.list{padding:4px 0}
-.sec{font-size:22px;line-height:28px;font-weight:700;margin:28px 4px 12px}
-.mut{color:var(--mut);font-size:15px;line-height:20px}
-.small{font-size:13px;line-height:18px}
-.row{display:flex;align-items:center;gap:12px}
+.mut{color:var(--mut)}
+.small{font-size:12px;line-height:16px}
+.row{display:flex;align-items:center;gap:8px}
 .grow{flex:1;min-width:0}
-.pill{font-size:15px;color:var(--mut);white-space:nowrap}
-.pill.warn{color:var(--or-t)}.pill.ok{color:var(--gr-t)}
-.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
-.clamp.all{display:block}
+.cut{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* 列表行 */
-.li{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:10px 20px;position:relative}
-.li+.li::before,.list details+details::before{content:"";position:absolute;top:0;right:20px;left:20px;border-top:.5px solid var(--line)}
-.li.ic+.li.ic::before{left:62px}
-.li .t{line-height:22px}
-.li .s{font-size:15px;line-height:20px;color:var(--mut)}
-button.li:active{transform:none;opacity:1;background:var(--soft)}
-.li>.row{flex:1;min-width:0}
-.li .chev{color:var(--faint);display:grid}
-.li .end{color:var(--mut);white-space:nowrap;text-align:right}
-.list details{position:relative}
-.list summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 20px}
-.list summary::-webkit-details-marker{display:none}
-.list summary svg{color:var(--faint);transition:transform .2s}
-.list details[open] summary svg{transform:rotate(90deg)}
-.list details>div{padding:0 20px 16px;color:var(--mut);font-size:15px;line-height:21px}
-.list details ul{margin:0;padding-left:18px}.list details li{margin:4px 0}
+/* 顶栏一行：左边日期，右边这一页的操作 */
+header{position:sticky;top:0;z-index:20;padding:env(safe-area-inset-top) 12px 6px;background:linear-gradient(var(--bg) 80%,transparent)}
+.bar{display:flex;align-items:center;max-width:560px;margin:0 auto;height:44px}
+.bar .ar{width:32px;height:44px;display:grid;place-items:center;color:var(--mut)}
+.bar .mid{position:relative;font-size:17px;font-weight:600;padding:12px 2px}
+.bar .mid input{position:absolute;inset:0;opacity:0;width:100%}
+.bar .r{margin-left:auto;margin-right:4px;display:flex;align-items:center;gap:8px;color:var(--mut)}
+.link{color:var(--tint);height:44px;padding:0 4px}
+main{padding:0 12px 8px;max-width:560px;margin:0 auto}
 
-/* 底部：导航胶囊和相机分开，导航只管切换页面 */
-.dock{position:fixed;left:0;right:0;bottom:calc(max(12px,env(safe-area-inset-bottom) - 6px));z-index:20;display:flex;gap:10px;padding:0 16px;max-width:560px;margin:0 auto;pointer-events:none}
-.dock>*{pointer-events:auto}
-nav{flex:1;display:flex;border-radius:31px;padding:4px;height:62px}
-nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;line-height:13px;font-weight:500;border-radius:27px}
-nav button svg{width:25px;height:25px}
-nav button.on{color:var(--tint);background:color-mix(in srgb,var(--fg) 7%,transparent);font-weight:600}
-.snap{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:none}
-.snap svg{width:28px;height:28px}
-.snap.busy{opacity:.4;pointer-events:none}
+.week{display:grid;grid-template-columns:repeat(7,1fr);margin:0 0 10px}
+.week button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;line-height:14px;color:var(--mut)}
+.week b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:500;color:var(--fg)}
+.week .did b{background:color-mix(in srgb,var(--c) 20%,transparent)}
+.week .now b{color:var(--tint)}
+.week .on b{background:var(--fg);color:var(--bg)}
+.week .on.did b{background:var(--c);color:#fff}
 
-/* 控件 */
-.seg{display:flex;background:color-mix(in srgb,var(--fg) 7%,transparent);border-radius:20px;padding:3px}
-.seg button{flex:1;height:34px;padding:0 6px;border-radius:17px;font-size:15px;font-weight:500;text-align:center;white-space:nowrap}
-.seg button.on{background:var(--card);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+/* 模块 */
+.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.stats b,.v{font-size:20px;line-height:26px;font-weight:600;letter-spacing:-.3px}
+.stats span{display:block;font-size:12px;line-height:16px;color:var(--mut)}
+.v small,.stats small{font-size:12px;font-weight:400;color:var(--mut);letter-spacing:0}
+.track{display:flex;gap:3px;margin-top:12px}
+.track span{flex:var(--n);height:4px;border-radius:2px;background:color-mix(in srgb,var(--or) 20%,transparent);overflow:hidden}
+.track i{display:block;height:100%;border-radius:2px;background:var(--or)}
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.mods.three{grid-template-columns:repeat(3,1fr)}
+.mod{position:relative;background:var(--card);border-radius:16px;padding:12px 14px;display:block;min-width:0}
+.mod .k{font-size:13px;line-height:18px;color:var(--mut);display:block}
+.mod.sel{box-shadow:inset 0 0 0 2px var(--c)}
+.mod em{font-style:normal;font-size:12px;line-height:16px;color:var(--mut);display:block}
+.wide{grid-column:1/-1}
+.info{width:36px;height:36px;display:grid;place-items:center;color:var(--faint);flex:none}
+.seg{display:flex;background:color-mix(in srgb,var(--fg) 7%,transparent);border-radius:12px;padding:2px}
+.seg button{flex:1;height:32px;padding:0 10px;border-radius:10px;font-size:14px;text-align:center;white-space:nowrap}
+.seg button.on{background:var(--card);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.1)}
 @media (prefers-color-scheme:dark){.seg button.on{background:#636366}}
-.big{display:block;width:100%;height:52px;border-radius:26px;background:#1e6ef4;color:#fff;font-weight:600;text-align:center}
-.ghost{display:inline-grid;place-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--tint-soft);color:var(--tint);font-weight:600;font-size:15px;white-space:nowrap;cursor:pointer}
-.ghost.danger{background:none;color:var(--red);width:100%}
-.field{background:var(--soft);border:0;border-radius:14px;padding:12px 14px;min-width:0;width:100%;-webkit-appearance:none;appearance:none}
-input::placeholder{color:var(--mut);opacity:1}
-.stepper{display:flex;align-items:center;justify-content:space-between}
-.stepper button{width:36px;height:40px;border-radius:20px;background:var(--card);display:grid;place-items:center;font-size:22px;flex:none;color:var(--tint)}
-@media (prefers-color-scheme:dark){.stepper button{background:#48484a}}
-.stepper input{width:100%;min-width:0;text-align:center;border:0;background:none;font-size:23px;line-height:40px;font-weight:600;letter-spacing:-.5px;padding:0;-moz-appearance:textfield}
-input::-webkit-inner-spin-button{-webkit-appearance:none}
-.tile{background:var(--soft);border-radius:22px;padding:10px 6px 6px}
-.tile label{display:block;font-size:13px;line-height:18px;color:var(--mut);text-align:center}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips.scroll{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:0 20px;scrollbar-width:none}
-.chips.scroll::-webkit-scrollbar{display:none}
-.chip{height:36px;padding:0 14px;border-radius:18px;background:var(--soft);font-size:15px;white-space:nowrap}
-.chip.on{background:var(--fg);color:var(--bg);font-weight:600}
 
-/* 训练 */
-.track{display:flex;gap:4px;margin-top:18px}
-.track span{flex:var(--n);height:8px;border-radius:4px;background:color-mix(in srgb,var(--or) 22%,transparent);overflow:hidden}
-.track i{display:block;height:100%;border-radius:4px;background:var(--or)}
-.now-ex .k{color:var(--or-t);font-size:15px;line-height:20px;font-weight:600}
-.now-ex h2{font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.3px;margin:2px 0 4px}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 12px}
-.sets{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.set{font-size:15px;height:32px;padding:0 12px;border-radius:16px;background:color-mix(in srgb,var(--or) 16%,transparent);color:var(--or-t);font-weight:600}
-.next{margin-top:10px;font-size:15px;line-height:20px}
-.next.ok{color:var(--gr-t)}.next.warn{color:var(--or-t)}
-.miniring{width:28px;height:28px;flex:none}
-#rest{position:fixed;left:16px;right:16px;bottom:calc(max(12px,env(safe-area-inset-bottom) - 6px) + 72px);z-index:25;max-width:528px;margin:0 auto;border-radius:30px;height:60px;padding:0 8px 0 22px;display:none;align-items:center;gap:8px;overflow:hidden}
-#rest.show{display:flex}
-#rest .clock{font-size:28px;font-weight:600;letter-spacing:-.5px;min-width:70px;color:var(--or-t)}
-#rest .lbl{flex:1;font-size:15px;color:var(--mut)}
-#rest button{height:44px;padding:0 12px;border-radius:22px;background:color-mix(in srgb,var(--fg) 7%,transparent);font-size:15px;font-weight:500}
-#rest .rbar{position:absolute;left:0;right:0;bottom:0;height:3px}
-#rest .rbar i{display:block;height:100%;background:var(--or)}
+/* 动作 */
+.ex{padding:0;scroll-margin:60px 0 160px}
+.ex .hd{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;min-height:64px}
+.part{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:15px;font-weight:600;flex:none;background:color-mix(in srgb,var(--or) 15%,transparent);color:var(--or-t)}
+.part.ok{background:var(--or);color:#fff}
+.ex .t{font-size:16px;font-weight:500}
+.dots{display:flex;gap:5px;margin-top:6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:color-mix(in srgb,var(--fg) 14%,transparent)}
+.dots i.f{background:var(--or)}
+.ex .last{font-size:13px;color:var(--mut);white-space:nowrap}
+.ex .bd{padding:0 14px 14px}
+.go{display:grid;grid-template-columns:1fr 1fr 52px;gap:8px}
+.tag{font-size:12px;line-height:16px;font-weight:600;color:var(--mut)}
+.tag.ok{color:var(--gr-t)}.tag.warn{color:var(--or-t)}
+.sets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.set{font-size:13px;height:30px;padding:0 10px;border-radius:10px;background:color-mix(in srgb,var(--or) 14%,transparent);color:var(--or-t);font-weight:600}
+.tile{background:var(--soft);border-radius:12px;padding:4px 0}
+.tile label{display:block;font-size:11px;line-height:13px;color:var(--mut);text-align:center}
+.stepper{display:flex;align-items:center}
+.stepper button{width:34px;height:34px;display:grid;place-items:center;flex:none;color:var(--tint)}
+.stepper input{width:100%;min-width:0;text-align:center;border:0;background:none;font-size:20px;line-height:34px;height:34px;font-weight:600;letter-spacing:-.3px;padding:0;-moz-appearance:textfield}
+.okb{border-radius:12px;background:#1e6ef4;color:#fff;display:grid;place-items:center}
+.add{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:48px;color:var(--tint);font-weight:500}
 
 /* 矫正 */
-.check{width:28px;height:28px;flex:none;border-radius:50%;border:2px solid var(--faint);display:grid;place-items:center;color:#fff;position:relative}
-.check::after{content:"";position:absolute;inset:-10px}
-.check.done{background:var(--te-t);border-color:var(--te-t)}
-@media (prefers-color-scheme:dark){.check.done{color:#000}}
-.li .more{margin-top:6px;font-size:15px;line-height:21px;color:var(--mut)}
+.fx{padding:0}
+.fx .m{display:block;width:100%;padding:12px 14px;min-height:84px}
+.fx .t{font-size:15px;font-weight:500;margin-top:8px}
+.fx .info{position:absolute;right:4px;top:4px}
+.check{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--faint);display:grid;place-items:center;color:#fff}
+.done .check{background:var(--te-t);border-color:var(--te-t)}
+@media (prefers-color-scheme:dark){.done .check{color:#000}}
 
 /* 饮食 */
-.rings{display:flex;align-items:center;gap:24px}
-.rings svg{width:124px;height:124px;flex:none}
-.legend b{display:block;font-size:28px;line-height:32px;font-weight:600;letter-spacing:-.5px}
-.legend b small{font-size:15px;font-weight:400;letter-spacing:0;color:var(--mut)}
-.legend span{font-size:15px;line-height:20px;font-weight:600}
-.legend div+div{margin-top:12px}
-.meal{display:block!important}
-.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 4px}
-.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:var(--soft)}
-.thumbs.one{grid-template-columns:1fr}.thumbs.one img{aspect-ratio:16/10}
-.thumbs.two{grid-template-columns:1fr 1fr}
-.plus{width:32px;height:32px;border-radius:50%;background:var(--tint-soft);color:var(--tint);display:grid;place-items:center;flex:none}
+.rings{display:flex;align-items:center;gap:20px}
+.rings svg{width:84px;height:84px;flex:none}
+.rings .c{flex:1}
+.rings .c span{font-size:12px;line-height:16px;font-weight:600;display:block}
+.meal{padding:4px 0}
+.meal .hd{display:flex;align-items:center;gap:8px;padding-left:14px;height:44px}
+.meal .hd b{font-size:16px;font-weight:600}
+.meal .pl{width:52px;height:44px;display:grid;place-items:center;color:var(--tint);margin-left:auto}
+.fd{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:4px 14px}
+.fd .end{white-space:nowrap;color:var(--mut);font-size:13px}
+.fd .end b{color:var(--fg);font-weight:500;font-size:15px}
+.th{position:relative;flex:none;width:48px;height:48px}
+.th img{width:48px;height:48px;border-radius:10px;object-fit:cover;background:var(--soft);display:block}
+.th i{position:absolute;right:-4px;top:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--fg);color:var(--bg);font:600 11px/18px -apple-system,sans-serif;text-align:center}
 .flash{animation:flash .7s}
 @keyframes flash{from{background:color-mix(in srgb,var(--gr) 24%,transparent)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px 10px;padding:0 14px;scrollbar-width:none}
+.chips.scroll::-webkit-scrollbar{display:none}
+.chip{height:34px;padding:0 12px;border-radius:10px;background:var(--soft);font-size:14px;white-space:nowrap;flex:none}
+.chip.on{background:var(--fg);color:var(--bg)}
+.field{background:var(--soft);border:0;border-radius:12px;padding:0 12px;height:44px;min-width:0;width:100%;-webkit-appearance:none;appearance:none}
+.big{display:block;width:100%;height:46px;border-radius:14px;background:#1e6ef4;color:#fff;font-weight:600;text-align:center}
+.ghost{display:grid;place-items:center;height:44px;padding:0 14px;border-radius:14px;background:var(--tint-soft);color:var(--tint);font-weight:500;white-space:nowrap;cursor:pointer}
+.ghost.danger{background:none;color:var(--red);width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lab{display:block;font-size:12px;line-height:16px;color:var(--mut);margin:0 2px 4px}
+
+/* 列表 */
+.list{padding:0}
+.li,.list summary{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:6px 14px;position:relative}
+.li+.li::before,.list details::before{content:"";position:absolute;top:0;left:14px;right:14px;border-top:.5px solid var(--line)}
+.list details{position:relative}
+.list summary{list-style:none;cursor:pointer}
+.list summary::-webkit-details-marker{display:none}
+.li input.field{width:104px;height:36px;text-align:center}
+.li svg,.ex .hd>svg,.list summary svg{color:var(--faint)}
+.scale{display:flex;gap:4px}
+.scale button{width:34px;height:34px;border-radius:50%;background:var(--soft);text-align:center;font-size:14px}
+.scale button.on{background:var(--fg);color:var(--bg);font-weight:600}
+.switch{width:52px;height:30px;border-radius:15px;background:var(--press);position:relative;flex:none}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.switch.on{background:var(--gr)}
+.switch.on::after{left:24px}
+.x{width:36px;height:36px;margin-right:-8px;color:var(--faint);display:grid;place-items:center;flex:none}
+.mod .inp{width:100%;border:0;background:none;padding:0;height:32px;font-size:22px;font-weight:600;-webkit-appearance:none;appearance:none;-moz-appearance:textfield}
+.times{display:flex;align-items:center;gap:6px;color:var(--faint)}
+.times input{width:92px;height:36px;border:0;background:var(--soft);border-radius:10px;padding:0 6px;text-align:center;-webkit-appearance:none;appearance:none}
+
+svg.chart{width:100%;height:auto;display:block;margin-top:8px}
+svg.chart text{fill:var(--mut);font-size:21px;font-variant-numeric:tabular-nums}
+.ct{font-size:15px;font-weight:600}
+.empty{height:150px;display:grid;place-items:center;color:var(--mut)}
+.chartsel{border:0;background:none;font-weight:600;-webkit-appearance:none;appearance:none;padding:0;width:100%;height:28px;color:var(--tint)}
+
+/* 底栏 */
+.dock{position:fixed;left:0;right:0;bottom:calc(max(10px,env(safe-area-inset-bottom) - 8px));z-index:20;display:flex;gap:8px;padding:0 16px;max-width:560px;margin:0 auto;pointer-events:none}
+.dock>*{pointer-events:auto}
+nav{flex:1;display:flex;border-radius:27px;padding:3px;height:54px}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10px;line-height:12px;color:var(--mut);border-radius:24px}
+nav button svg{width:22px;height:22px}
+nav button.on{color:var(--tint);background:color-mix(in srgb,var(--fg) 7%,transparent);font-weight:600}
+.snap{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:none}
+.snap svg{width:24px;height:24px}
+.snap.busy{opacity:.4;pointer-events:none}
+#rest{position:fixed;left:16px;right:16px;bottom:calc(max(10px,env(safe-area-inset-bottom) - 8px) + 62px);z-index:25;max-width:528px;margin:0 auto;border-radius:25px;height:50px;padding:0 6px 0 18px;display:none;align-items:center;gap:6px;overflow:hidden}
+#rest.show{display:flex}
+#rest .clock{font-size:20px;font-weight:600;color:var(--or-t);flex:1}
+#rest .lbl{flex:1}
+#rest button{height:38px;min-width:44px;padding:0 10px;border-radius:19px;background:color-mix(in srgb,var(--fg) 7%,transparent);font-size:14px;text-align:center}
+#rest .rbar{position:absolute;left:0;right:0;bottom:0;height:2px}
+#rest .rbar i{display:block;height:100%;background:var(--or)}
+
+/* 弹层 */
 #sheet{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.35);display:none;align-items:flex-end;justify-content:center}
 #sheet.show{display:flex}
-#sheet .in{background:var(--card);width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow-y:auto;border-radius:34px 34px 0 0;padding:16px 20px calc(16px + env(safe-area-inset-bottom));animation:up .35s cubic-bezier(.2,.9,.3,1)}
+#sheet .in{background:var(--card);width:100%;max-width:560px;max-height:88vh;max-height:88dvh;overflow-y:auto;border-radius:24px 24px 0 0;padding:12px 16px calc(20px + env(safe-area-inset-bottom));animation:up .3s cubic-bezier(.2,.9,.3,1)}
 #sheet .in.still{animation:none}
+#sheet .tt{font-size:17px;font-weight:600;line-height:22px}
+#sheet p{line-height:23px;margin-top:8px}
+#sheet ul{margin:4px 0 0;padding-left:18px;line-height:22px}#sheet li{margin:6px 0}
 @keyframes up{from{transform:translateY(100%)}}
-.ok44{width:44px;height:44px;border-radius:50%;background:#1e6ef4;color:#fff;display:grid;place-items:center;flex:none}
-.shots{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px -20px;padding:0 20px;scrollbar-width:none}
-.shots div{position:relative;flex:0 0 88%;scroll-snap-align:center}
+.ok44{height:44px;padding:0 4px;color:var(--tint);font-weight:600;flex:none}
+.shots{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:8px -16px;padding:0 16px;scrollbar-width:none}
+.shots div{position:relative;flex:0 0 78%;scroll-snap-align:center}
 .shots div:only-child{flex-basis:100%}
-.shots img{display:block;width:100%;height:34vh;object-fit:cover;background:var(--soft);border-radius:20px}
-.shots button{position:absolute;right:10px;top:10px;height:36px;padding:0 14px;border-radius:18px;background:rgba(0,0,0,.55);color:#fff;font-size:15px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.lab{display:block;font-size:13px;line-height:18px;color:var(--mut);margin:0 4px 6px}
+.shots img{display:block;width:100%;height:28vh;object-fit:cover;background:var(--soft);border-radius:14px}
+.shots button{position:absolute;right:8px;top:8px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;display:grid;place-items:center}
 
-/* 身体 */
-.fl{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:8px 20px;position:relative}
-.fl+.fl::before{content:"";position:absolute;top:0;left:20px;right:20px;border-top:.5px solid var(--line)}
-.fl input[type=time],.fl input[type=number]{border:0;background:var(--soft);border-radius:18px;padding:0 14px;width:118px;height:38px;text-align:center;font-variant-numeric:tabular-nums}
-.scale{display:flex;gap:6px}
-.scale button{width:36px;height:36px;border-radius:50%;background:var(--soft);text-align:center}
-.scale button.on{background:var(--fg);color:var(--bg);font-weight:600}
-.switch{width:62px;height:30px;border-radius:15px;background:var(--press);position:relative;flex:none}
-.switch::after{content:"";position:absolute;top:2px;left:2px;width:37px;height:26px;border-radius:13px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18)}
-.switch.on{background:var(--gr)}
-.switch.on::after{left:23px}
-
-/* 趋势 */
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-.kpi{background:var(--card);border-radius:26px;padding:18px 20px}
-.kpi.wide{grid-column:span 2}
-.kpi span{font-size:15px;line-height:20px;font-weight:600;color:var(--c,var(--mut))}
-.kpi b{display:block;font-size:28px;line-height:34px;font-weight:600;letter-spacing:-.5px;margin:4px 0 2px}
-.kpi b small{font-size:15px;font-weight:400;letter-spacing:0;color:var(--mut)}
-.kpi em{font-size:13px;line-height:18px;color:var(--mut);display:block}
-svg.chart{width:100%;height:auto;display:block;margin-top:14px}
-svg.chart text{fill:var(--mut);font-size:23px;font-variant-numeric:tabular-nums}
-.ct{font-size:17px;font-weight:600}
-.chartsel{width:100%;height:44px;border:0;background:var(--card);border-radius:22px;padding:0 18px;margin-bottom:12px;font-weight:600;-webkit-appearance:none;appearance:none}
-
-#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translate(-50%,-200%);z-index:40;border-radius:24px;min-height:48px;padding:12px 20px;display:flex;gap:18px;align-items:center;font-size:15px;line-height:20px;transition:transform .35s cubic-bezier(.2,.9,.3,1.1);width:max-content;max-width:calc(100% - 32px)}
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 6px);transform:translate(-50%,-200%);z-index:40;border-radius:20px;min-height:40px;padding:8px 16px;display:flex;gap:16px;align-items:center;font-size:14px;transition:transform .3s cubic-bezier(.2,.9,.3,1.1);width:max-content;max-width:calc(100% - 32px)}
 #toast:not(.show){visibility:hidden;transition:transform .25s,visibility 0s .25s}
 #toast.show{transform:translate(-50%,0)}
-#toast button{font-weight:600;color:var(--tint);white-space:nowrap;padding:8px 0;margin:-8px 0}
-.x{width:36px;height:44px;margin-right:-10px;color:var(--faint);display:grid;place-items:center;flex:none}
-.foot{text-align:center;padding:12px 16px}
+#toast button{font-weight:600;color:var(--tint);white-space:nowrap;padding:10px 4px;margin:-8px 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (prefers-reduced-transparency:reduce){.glass{background:var(--card)}}
 </style>
 </head>
 <body>
-<header><div class="datebar" id="datebar"></div></header>
+<header><div class="bar" id="datebar"></div></header>
 <main id="main"></main>
 <div id="rest" class="glass"></div>
 <div id="sheet"></div>
@@ -375,13 +375,13 @@ function lastSession(name, before){
   const d = prev.reduce((a,s)=> s.date>a ? s.date : a, '');
   return {date:d, sets: prev.filter(s=>s.date===d)};
 }
-function hint(ex, last, date){
-  if(!last) return {cls:'mut', t:'选一个做到 '+ex.lo+' 次还有 2–3 次余力的重量'};
+function hint(ex, last, date){ // 只给两三个字，配合上次的数字看
+  if(!last) return {cls:'', t:'第一次'};
   const reps = last.sets.map(s=>s.reps);
   if(last.sets.length >= targetSets(ex,date) && reps.every(r=>r>=ex.hi))
-    return {cls:'ok', t:`上次每组都到 ${ex.hi} 次了，${ex.assist?'辅助减一档':'加一档重量'}`};
-  if(reps.some(r=>r<ex.lo)) return {cls:'warn', t:`上次没做满 ${ex.lo} 次，重量别加，${ex.assist?'或辅助加一档':'或降一档'}`};
-  return {cls:'mut', t:'重量不变，争取多做 1 次'};
+    return {cls:'ok', t: ex.assist?'↓ 减辅助':'↑ 加重'};
+  if(reps.some(r=>r<ex.lo)) return {cls:'warn', t: ex.assist?'加辅助或保持':'降重或保持'};
+  return {cls:'', t:'多做 1 次'};
 }
 const weightStep = ex => /哑铃/.test(ex.n) ? 1 : 2.5;
 const WEEK = '日一二三四五六';
@@ -415,36 +415,44 @@ const line = (d,w=20,sw=2.2) => `<svg width="${w}" height="${w}" viewBox="0 0 24
 const chev = d => line(d==='l'?'M15 5l-7 7 7 7':'M9 5l7 7-7 7', d==='r'?16:20, 2.4);
 const tick = (w=16) => line('M5 12.5l4.500 4.500L19 7', w, 3);
 const arc = (r,w,p,c) => { const C = 2*Math.PI*r; return `<circle cx="62" cy="62" r="${r}" fill="none" stroke="${c}" stroke-opacity=".2" stroke-width="${w}"/>${p>0?`<circle cx="62" cy="62" r="${r}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${Math.min(1,p)*C} ${C}" transform="rotate(-90 62 62)"/>`:''}`; };
-const lead = (t, p) => `<div class="lead"><h1>${t}</h1><p>${p}</p></div>`;
+const infoI = line('M12 11v6M12 7.200v.1M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',18,1.8), plusI = (w=18) => line('M12 6v12M6 12h12',w), minusI = line('M6 12h12',16);
+// 说明文字都收进弹层，点 ⓘ 才看
+function openSheet(title, body){
+  sheetId = null;
+  $('#sheet').innerHTML = `<div class="in" role="dialog" aria-label="${esc(title)}"><div class="row"><b class="tt grow">${esc(title)}</b><button class="ok44" onclick="closeItem()">完成</button></div>${body}</div>`;
+  $('#sheet').className = 'show'; document.body.style.overflow = 'hidden';
+}
 // ---------- 页面框架 ----------
 let tab = 'train', day = null, curDate = todayStr(), openEx = null, curExs = [], tempEx = [];
 const draft = {}; // 每个动作正在编辑的 {w, r}
-const TABS = {train:'训练', fix:'矫正', food:'饮食', body:'身体', chart:'趋势', data:'数据'};
+const TABS = {train:'训练', fix:'矫正', food:'饮食', body:'身体', chart:'趋势', data:'数据', add:'添加'};
 $('#nav').innerHTML = ['train','fix','food','body','chart'].map(k=>`<button data-t="${k}">${svgI(k)}<span>${TABS[k]}</span></button>`).join('');
 $('.snap').insertAdjacentHTML('afterbegin', svgI('cam'));
 $('#nav').onclick = e => { const b=e.target.closest('button'); if(b){ tab=b.dataset.t; render(); scrollTo(0,0);} };
 function setDate(s){ curDate = s; day = null; openEx = null; tempEx = []; render(); }
 
+const go = t => `tab='${t}';render();scrollTo(0,0)`;
 function renderHeader(){
-  if(tab==='chart'){ $('#datebar').innerHTML = `<div class="mid">趋势</div><div class="capsule glass"><button class="txt" onclick="tab='data';render();scrollTo(0,0)">数据与备份</button></div>`; return; }
-  if(tab==='data'){ $('#datebar').innerHTML = `<div class="capsule glass"><button onclick="tab='chart';render();scrollTo(0,0)" aria-label="回到趋势">${chev('l')}</button></div>`; return; }
-  const l = dateLabel(curDate);
-  $('#datebar').innerHTML = `<div class="mid">${l.small}<input type="date" value="${curDate}" onchange="this.value&&setDate(this.value)" aria-label="选择日期"></div>
-    <div class="capsule glass"><button onclick="setDate(addDays(curDate,-1))" aria-label="前一天">${chev('l')}</button>${curDate!==todayStr()?`<button class="txt" onclick="setDate(todayStr())">今天</button>`:''}<button onclick="setDate(addDays(curDate,1))" aria-label="后一天">${line('M9 5l7 7-7 7',20,2.4)}</button></div>`;
+  const back = t => `<button class="ar" onclick="${go(t)}" aria-label="返回">${chev('l')}</button>`;
+  $('#datebar').innerHTML = tab==='chart' ? `<div class="mid" style="padding-left:6px">趋势</div><div class="r"><button class="link" onclick="${go('data')}">数据</button></div>`
+    : tab==='data' ? `${back('chart')}<div class="mid">数据</div>`
+    : tab==='add' ? `${back('food')}<div class="mid">${addMeal}</div><div class="r num">今天 ${dayTotal().p} / ${PROTEIN_TARGET} g</div>`
+    : `<button class="ar" onclick="setDate(addDays(curDate,-1))" aria-label="前一天">${chev('l')}</button><div class="mid">${dateLabel(curDate).small}<input type="date" value="${curDate}" onchange="this.value&&setDate(this.value)" aria-label="选择日期"></div><button class="ar" onclick="setDate(addDays(curDate,1))" aria-label="后一天">${line('M9 5l7 7-7 7',20,2.4)}</button>
+      <div class="r">${curDate!==todayStr()?`<button class="link" onclick="setDate(todayStr())">今天</button>`:''}${tab==='train'?`<div class="seg">${['A','B'].map(d=>`<button class="${d===day?'on':''}" onclick="day='${d}';openEx=null;tempEx=[];render()" aria-label="训练 ${d}">${d}</button>`).join('')}</div>`:''}</div>`;
 }
-// 本周七天，圆点表示这一页当天有记录
+// 本周七天，着色的是这一页有记录的日子
 function weekStrip(has, c){
   const mon = addDays(curDate, -((new Date(curDate+'T00:00').getDay()+6)%7));
   return `<div class="week" style="--c:${c}">${[...Array(7)].map((_,i)=>{ const d = addDays(mon,i), did = has(d);
-    return `<button class="${d===curDate?'on':d===todayStr()?'now':''}" onclick="setDate('${d}')" aria-label="${d}${did?'，有记录':''}">${WEEK[(i+1)%7]}<b class="num">${+d.slice(8)}</b><i class="${did?'did':''}"></i></button>`; }).join('')}</div>`;
+    return `<button class="${d===curDate?'on':d===todayStr()?'now':''} ${did?'did':''}" onclick="setDate('${d}')" aria-label="${d}${did?'，有记录':''}">${WEEK[(i+1)%7]}<b class="num">${+d.slice(8)}</b></button>`; }).join('')}</div>`;
 }
 function render(){
-  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on', b.dataset.t===(tab==='data'?'chart':tab)));
-  renderHeader();
-  $('#main').innerHTML = ({train:viewTrain, fix:viewFix, food:viewFood, body:viewBody, chart:viewChart, data:viewData})[tab]();
+  const top = {data:'chart', add:'food'}[tab] || tab;
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on', b.dataset.t===top));
+  $('#main').innerHTML = ({train:viewTrain, fix:viewFix, food:viewFood, add:viewAdd, body:viewBody, chart:viewChart, data:viewData})[tab]();
+  renderHeader(); // 训练页要先算出今天是 A 还是 B
   fillPhotos();
 }
-
 // ---------- 训练 ----------
 function suggestDay(date){
   const today = db.sets.find(s=>s.date===date);
@@ -453,6 +461,8 @@ function suggestDay(date){
   return prev && prev.day==='A' ? 'B' : 'A';
 }
 const doneBy = n => db.sets.filter(s=>s.date===curDate && s.ex===n);
+const PART = [[/侧平举|推肩|推举|面拉/,'肩'],[/腿|蹲|提踵|蹬|硬拉|臀/,'腿'],[/卧推|推胸|夹胸|俯卧撑/,'胸'],[/弯举|下压|臂屈伸/,'臂'],[/下拉|引体|划船/,'背']];
+const partOf = n => (PART.find(([r])=>r.test(n))||[0,'练'])[1];
 function viewTrain(){
   const date = curDate;
   day = day || suggestDay(date);
@@ -470,49 +480,39 @@ function viewTrain(){
     const next = exs.find(e=>doneBy(e.n).length < targetSets(e,date));
     openEx = next ? next.n : '';
   }
-  const inApp = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
-  const trained = new Set(db.sets.map(s=>s.date)), left = target-doneReq, past = date<todayStr();
-  const title = left<=0 ? '练完了' : doneReq ? `还剩 ${left} 组` : past ? '这天没有训练' : `训练 ${day}，${target} 组`;
-  let h = weekStrip(d=>trained.has(d),'var(--or)') + lead(title, [`第 ${trainWeek(date)} 周`, mins?`已练 ${mins} 分钟`:'', doneReq?`完成 ${doneReq} 组`:''].filter(Boolean).join('，'));
-  h += `<div style="margin:0 0 20px"><div class="seg">${['A','B'].map(d=>`<button class="${d===day?'on':''}" onclick="day='${d}';openEx=null;tempEx=[];render()">训练 ${d}</button>`).join('')}</div>
+  const trained = new Set(db.sets.map(s=>s.date)), assist = new Set([...PLAN.A,...PLAN.B].filter(e=>e.assist).map(e=>e.n));
+  const vol = Math.round(db.sets.filter(s=>s.date===date && !assist.has(s.ex)).reduce((a,s)=>a+s.w*s.reps,0));
+  const wu = FIX.filter(f=>f.g==='warm'), wuDone = wu.filter(f=>fixDone(f.id)).length;
+  let h = weekStrip(d=>trained.has(d),'var(--or)')
+  + `<div class="card"><div class="stats num"><div><b>${doneReq}<small> / ${target}</small></b><span>组</span></div><div><b>${mins}</b><span>分钟</span></div><div><b>${vol.toLocaleString('en')}</b><span>总重 kg</span></div></div>
     <div class="track" aria-hidden="true">${req.map(e=>{ const n = targetSets(e,date); return `<span style="--n:${n}"><i style="width:${Math.min(1,doneBy(e.n).length/n)*100}%"></i></span>`; }).join('')}</div></div>`;
-  if(!inApp) h += `<p class="mut" style="padding:0 4px 16px">现在是在浏览器里。点分享，再点「添加到主屏幕」，以后从图标打开。两边的数据是分开的。</p>`;
-  const wu = FIX.filter(f=>f.g==='warm'), wuLeft = wu.filter(f=>!fixDone(f.id));
-  if(wuLeft.length) h += `<div class="card list"><button class="li" onclick="tab='fix';render();scrollTo(0,0)"><div class="grow"><div class="t">先热身 5 分钟</div><div class="s">${wuLeft.map(f=>f.n.replace(/（.*）/,'')).join('、')}</div></div><span class="chev">${chev('r')}</span></button></div>`;
-  const tgtOf = (ex,done) => ex.extra ? Math.max(done.length,1) : targetSets(ex,date);
-  const kg = (ex,last) => `${ex.assist?'辅助 ':''}${last.sets[0].w} kg × ${last.sets.map(s=>s.reps).join('、')}`;
-  const cur = exs.findIndex(e=>e.n===openEx);
-  if(cur>=0){ // 正在做的动作单独放大
-    const ex = exs[cur], done = doneBy(ex.n), tgt = tgtOf(ex,done), last = lastSession(ex.n,date), hn = ex.extra ? null : hint(ex,last,date);
-    const d = draft[ex.n] || (draft[ex.n] = {
-      w: done.length ? done[done.length-1].w : (last ? last.sets[0].w : 0),
-      r: done.length ? done[done.length-1].reps : (last ? last.sets[0].reps : ex.lo)});
-    const step = (k,label,mode) => `<div class="tile"><label>${label}</label><div class="stepper"><button onclick="adj(${cur},'${k}',-1)" aria-label="${label}减少">${line('M6 12h12',18)}</button><input class="num" type="number" inputmode="${mode}" step="0.5" aria-label="${label}" value="${d[k]}" onchange="setDraft(${cur},'${k}',this.value)"><button onclick="adj(${cur},'${k}',1)" aria-label="${label}增加">${line('M12 6v12M6 12h12',18)}</button></div></div>`;
-    h += `<div class="card now-ex"><div class="k">${done.length>=tgt&&!ex.extra?`${tgt} 组都做完了`:ex.extra?'替换动作':`第 ${done.length+1} 组，共 ${tgt} 组`}</div>
-      <h2>${esc(ex.n)}</h2>
-      <div class="mut num">${last?`上次 ${kg(ex,last)}`:'第一次练'}${ex.extra?'':`，目标 ${ex.lo}–${ex.hi} 次`}</div>
-      ${hn?`<div class="next ${hn.cls}">${hn.t}</div>`:''}
-      ${done.length?`<div class="sets">${done.map(s=>`<button class="set num" onclick="delSet('${s.id}')" aria-label="删除 ${s.w} kg × ${s.reps}">${s.w} kg × ${s.reps}</button>`).join('')}</div>`:''}
-      <div class="tiles">${step('w',ex.assist?'辅助 kg':'重量 kg','decimal')}${step('r','次数','numeric')}</div>
-      <button class="big" onclick="addSet(${cur})">记录这一组</button>
-      ${ex.tip?`<div class="mut clamp" style="margin-top:16px" onclick="this.classList.toggle('all')">${ex.tip}</div>`:''}
-    </div>`;
-  }
-  const rowEx = (ex,i) => { const done = doneBy(ex.n), tgt = tgtOf(ex,done), last = lastSession(ex.n,date), full = done.length>=tgt;
-    return `<button class="li ic" onclick="toggleEx(${i})"><svg class="miniring" viewBox="0 0 124 124" aria-hidden="true">${full?'<circle cx="62" cy="62" r="60" fill="var(--or)"/><path d="M36 64l18 18 36-38" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>':arc(52,14,done.length/tgt,'var(--or)')}</svg>
-      <div class="grow"><div class="t">${esc(ex.n.replace('（可选）',''))}</div><div class="s num">${full&&done.length?`${done[0].w} kg × ${done.map(s=>s.reps).join('、')}`:last?`上次 ${kg(ex,last)}`:'第一次练'}</div></div>
-      <span class="end">${/可选/.test(ex.n)&&!done.length?'可选':full?'':`${tgt-done.length} 组`}</span></button>`; };
-  const rest = exs.map((ex,i)=>({ex,i})).filter(o=>o.i!==cur), isFull = o => { const d = doneBy(o.ex.n); return d.length>=tgtOf(o.ex,d); };
-  const todo = rest.filter(o=>!isFull(o)), fin = rest.filter(isFull);
-  if(todo.length) h += `<h2 class="sec">${cur>=0?'接下来':'动作'}</h2><div class="card list">${todo.map(o=>rowEx(o.ex,o.i)).join('')}</div>`;
-  if(fin.length) h += `<h2 class="sec">已完成</h2><div class="card list">${fin.map(o=>rowEx(o.ex,o.i)).join('')}</div>`;
-  h += `<h2 class="sec">换一个动作</h2>
-    <div class="card"><div class="row"><input class="field" id="oname" placeholder="动作名"><button class="ghost" onclick="addOther()">添加</button></div>
-    <div class="chips" style="margin-top:12px">${['器械推胸','倒蹬／哈克深蹲','站姿提踵'].map(n=>`<button class="chip" onclick="addOther('${n}')">${n}</button>`).join('')}</div></div>
-    <div class="card list"><details><summary>硬拉和深蹲什么时候恢复${chev('r')}</summary><div>腰痛期硬拉、杠铃深蹲先停，腿用保加利亚深蹲。腰连续 2 周不疼不麻，再按哈克深蹲、高脚杯深蹲、空杆罗马尼亚硬拉的顺序慢慢加回来。</div></details></div>`;
-  return h;
+  const dots = (n,t) => `<div class="dots">${[...Array(Math.max(n,t))].map((_,i)=>`<i class="${i<n?'f':''}"></i>`).join('')}</div>`;
+  if(wuDone<wu.length) h += `<div class="card ex"><button class="hd" onclick="fixTab='warm';${go('fix')}"><span class="part" style="background:color-mix(in srgb,var(--te) 18%,transparent);color:var(--te-t)">热</span><div class="grow"><div class="t">热身</div>${dots(wuDone,wu.length).replace(/class="f"/g,'style="background:var(--te-t)"')}</div>${chev('r')}</button></div>`;
+  h += exs.map((ex,i)=>{
+    const done = doneBy(ex.n), tgt = ex.extra ? Math.max(done.length,1) : targetSets(ex,date), last = lastSession(ex.n,date), full = done.length>=tgt, open = ex.n===openEx;
+    const opt = /可选/.test(ex.n), hn = ex.extra ? {cls:'',t:''} : hint(ex,last,date), show = done.length && !(open&&last) ? done : last ? last.sets : null; // 展开时今天的组在下面，右边留给上次
+    let bd = '';
+    if(open){
+      const d = draft[ex.n] || (draft[ex.n] = {
+        w: done.length ? done[done.length-1].w : (last ? last.sets[0].w : 0),
+        r: done.length ? done[done.length-1].reps : (last ? last.sets[0].reps : ex.lo)});
+      const step = (k,name,label,mode) => `<div class="tile"><div class="stepper"><button onclick="adj(${i},'${k}',-1)" aria-label="${name}减少">${minusI}</button><input class="num" type="number" inputmode="${mode}" step="0.5" aria-label="${name}" value="${d[k]}" onchange="setDraft(${i},'${k}',this.value)"><button onclick="adj(${i},'${k}',1)" aria-label="${name}增加">${plusI(16)}</button></div><label>${label}</label></div>`;
+      bd = `<div class="bd">${done.length?`<div class="sets">${done.map(s=>`<button class="set num" onclick="delSet('${s.id}')" aria-label="删除 ${s.w} kg × ${s.reps}">${s.w} × ${s.reps}</button>`).join('')}</div>`:''}
+        <div class="go">${step('w','重量',ex.assist?'辅助 kg':'kg','decimal')}${step('r','次数',ex.extra?'次':`${ex.lo}–${ex.hi} 次`,'numeric')}<button class="okb" onclick="addSet(${i})" aria-label="记录这一组">${tick(22)}</button></div></div>`;
+    }
+    return `<div class="card ex ${open?'open':''}"><div class="row" style="gap:0"><button class="hd grow" onclick="toggleEx(${i})" aria-expanded="${open}"><span class="part ${full&&!ex.extra?'ok':''}">${partOf(ex.n)}</span>
+      <div class="grow"><div class="t cut">${esc(ex.n.replace(/（.*）/,''))}</div>${dots(done.length,tgt)}</div>
+      <div class="last num" style="text-align:right">${show?`${open&&last?'上次 ':''}${show[0].w} × ${show.map(s=>s.reps).join('·')}`:opt?'可选':''}${open&&hn.t&&!done.length?`<div class="tag ${hn.cls}">${hn.t}</div>`:''}</div></button>
+      ${open&&ex.tip?`<button class="info" style="margin-right:6px" onclick="exTip(${i})" aria-label="动作要点">${infoI}</button>`:''}</div>${bd}</div>`; }).join('');
+  return h + `<button class="card add" onclick="openAddEx()">${plusI()}加动作</button>`;
 }
-function toggleEx(i){ const n = curExs[i].n; openEx = n; render(); $('.now-ex').scrollIntoView({block:'center', behavior:'smooth'}); }
+function exTip(i){ const e = curExs[i]; openSheet(e.n.replace('（可选）',''), `<p>${e.tip}</p>`); }
+function openAddEx(){
+  openSheet('加动作', `<div class="chips" style="margin:8px 0 12px">${['器械推胸','倒蹬／哈克深蹲','站姿提踵'].map(n=>`<button class="chip" onclick="addOther('${n}')">${n}</button>`).join('')}</div>
+    <div class="row"><input class="field" id="oname" placeholder="动作名" aria-label="动作名"><button class="ghost" onclick="addOther()">添加</button></div>`);
+}
+const showOpen = () => { const e = $('.ex.open'); e && e.scrollIntoView({block:'nearest', behavior:'smooth'}); };
+function toggleEx(i){ const n = curExs[i].n; openEx = openEx===n ? '' : n; render(); showOpen(); }
 function adj(i,k,dir){ const ex=curExs[i], d=draft[ex.n]; d[k] = Math.max(0, +(d[k] + dir*(k==='w'?weightStep(ex):1)).toFixed(2)); render(); }
 function setDraft(i,k,v){ const d=draft[curExs[i].n]; const n=parseFloat(v); if(!isNaN(n)&&n>=0) d[k]= k==='r'?Math.round(n):n; render(); }
 function addSet(i){
@@ -525,14 +525,14 @@ function addSet(i){
     const next = curExs.find(e=>!e.extra && doneBy(e.n).length < targetSets(e,curDate));
     openEx = next ? next.n : '';
   }
-  render();
+  render(); showOpen();
   startRest(ex.main ? 150 : 90);
-  toast(`已记录 ${s.w}kg × ${s.reps}`, ()=>{ db.sets = db.sets.filter(x=>x.id!==s.id); });
+  toast(`${s.w} kg × ${s.reps}`, ()=>{ db.sets = db.sets.filter(x=>x.id!==s.id); });
 }
 function addOther(name){
   const n = (name || $('#oname').value).trim(); if(!n) return toast('先填动作名');
   if(!tempEx.includes(n)) tempEx.push(n);
-  openEx = n; render(); $('.now-ex').scrollIntoView({block:'center'});
+  openEx = n; closeItem(); showOpen();
 }
 function delSet(id){
   const s = db.sets.find(x=>x.id===id); if(!s) return;
@@ -543,18 +543,18 @@ function delSet(id){
 // ---------- 矫正：腰痛（怕后伸）和头前倾 ----------
 // g: warm 训练前 / daily 每天 / relief 腰不舒服时
 const FIX = [
-  {id:'deadbug', g:'warm', f:'腰', n:'死虫', d:'每边 8 次 × 2 组', c:'仰卧，手臂朝天、髋和膝弯成 90°。对侧手脚慢慢伸远，同时呼气；下背始终贴住地面，贴不住就伸短一点。'},
-  {id:'birddog', g:'warm', f:'腰', n:'鸟狗', d:'每边 6–8 次 × 2 组，每次停 5 秒', c:'跪趴，手在肩膀下、膝在髋下。对侧手脚伸直，腿只抬到和身体平齐，抬高了就是拱腰。'},
-  {id:'sideplank', g:'warm', f:'腰', n:'侧桥上下（康复）', d:'每边 10–12 次 × 2–3 组', c:'康复师说侧面核心弱，静态侧桥能撑 30 秒就不够了，改做这个：手肘在肩膀正下方撑成侧桥，髋慢慢往下沉到快碰地，再用侧腰把髋顶回头到脚一条直线，到直线就停，别往上顶过头。慢下慢上，不憋气。脊柱往左偏，哪边多做按康复师说的。'},
-  {id:'chintuck', g:'daily', f:'头', n:'收下巴', d:'10 次 × 停 5 秒，一天 2–3 次', c:'眼睛平视，下巴水平往后推，出现双下巴；不要低头点下巴，也不要仰头。用三四成力，可以靠墙做。'},
-  {id:'doorway', g:'daily', f:'头', n:'门框拉伸胸肌', d:'每边 30 秒 × 2', c:'小臂贴门框，手肘和肩同高，身体往前迈一步，胸前有拉伸感就停，不要疼。'},
-  {id:'wallangel', g:'daily', f:'头', n:'靠墙天使', d:'10 次', c:'背和后脑勺贴墙，双臂贴墙慢慢上下滑。腰离开墙就是在拱腰，缩小幅度。'},
-  {id:'pushup', g:'daily', f:'头', n:'俯卧撑（加强版）', d:'2–3 组，每组留 3–4 个不做到力竭；一周 3–4 天，练胸那天不用做', c:'手比肩稍宽，头到脚一条直线。撑到最高点后，再把上背往天花板顶一下，让两边肩胛骨分开、贴住肋骨，这一下练前锯肌，改善翼状肩胛。腰塌了就改成手扶桌子做。'},
-  {id:'plank', g:'daily', f:'腰', n:'平板支撑', d:'20–30 秒 × 2–3 组', c:'手肘撑地，屁股微微往里收，腹部收紧；不塌腰、不撅屁股。'},
-  {id:'bridge', g:'daily', f:'腰', n:'臀桥', d:'10–12 次 × 2 组', c:'仰卧屈膝，夹臀把髋抬到大腿和身体成一条直线就停，不要再往上顶。'},
-  {id:'walk', g:'daily', f:'腰', n:'走路，久坐定时起身', d:'累计 30 分钟；每坐 30–45 分钟起来 2–3 分钟', c:'起身时顺便做几次收下巴。'},
-  {id:'child', g:'relief', f:'腰', n:'婴儿式', d:'30 秒 × 2', c:'跪坐，上身往前趴，手往前伸，下背放松。往前弯的方向你会舒服。'},
-  {id:'knees', g:'relief', f:'腰', n:'仰卧抱膝', d:'30 秒 × 2', c:'仰卧，双手把膝盖抱向胸口，轻轻左右晃。'},
+  {id:'deadbug', s:'每边 8 次，2 组', g:'warm', f:'腰', n:'死虫', d:'每边 8 次 × 2 组', c:'仰卧，手臂朝天、髋和膝弯成 90°。对侧手脚慢慢伸远，同时呼气；下背始终贴住地面，贴不住就伸短一点。'},
+  {id:'birddog', s:'每边 8 次，2 组', g:'warm', f:'腰', n:'鸟狗', d:'每边 6–8 次 × 2 组，每次停 5 秒', c:'跪趴，手在肩膀下、膝在髋下。对侧手脚伸直，腿只抬到和身体平齐，抬高了就是拱腰。'},
+  {id:'sideplank', s:'每边 12 次，2 组', g:'warm', f:'腰', n:'侧桥上下（康复）', d:'每边 10–12 次 × 2–3 组', c:'康复师说侧面核心弱，静态侧桥能撑 30 秒就不够了，改做这个：手肘在肩膀正下方撑成侧桥，髋慢慢往下沉到快碰地，再用侧腰把髋顶回头到脚一条直线，到直线就停，别往上顶过头。慢下慢上，不憋气。脊柱往左偏，哪边多做按康复师说的。'},
+  {id:'chintuck', s:'10 次，停 5 秒', g:'daily', f:'头', n:'收下巴', d:'10 次 × 停 5 秒，一天 2–3 次', c:'眼睛平视，下巴水平往后推，出现双下巴；不要低头点下巴，也不要仰头。用三四成力，可以靠墙做。'},
+  {id:'doorway', s:'每边 30 秒，2 次', g:'daily', f:'头', n:'门框拉伸', d:'每边 30 秒 × 2', c:'小臂贴门框，手肘和肩同高，身体往前迈一步，胸前有拉伸感就停，不要疼。'},
+  {id:'wallangel', s:'10 次', g:'daily', f:'头', n:'靠墙天使', d:'10 次', c:'背和后脑勺贴墙，双臂贴墙慢慢上下滑。腰离开墙就是在拱腰，缩小幅度。'},
+  {id:'pushup', s:'2–3 组', g:'daily', f:'头', n:'俯卧撑（加强版）', d:'2–3 组，每组留 3–4 个不做到力竭；一周 3–4 天，练胸那天不用做', c:'手比肩稍宽，头到脚一条直线。撑到最高点后，再把上背往天花板顶一下，让两边肩胛骨分开、贴住肋骨，这一下练前锯肌，改善翼状肩胛。腰塌了就改成手扶桌子做。'},
+  {id:'plank', s:'30 秒，2 组', g:'daily', f:'腰', n:'平板支撑', d:'20–30 秒 × 2–3 组', c:'手肘撑地，屁股微微往里收，腹部收紧；不塌腰、不撅屁股。'},
+  {id:'bridge', s:'12 次，2 组', g:'daily', f:'腰', n:'臀桥', d:'10–12 次 × 2 组', c:'仰卧屈膝，夹臀把髋抬到大腿和身体成一条直线就停，不要再往上顶。'},
+  {id:'walk', s:'30 分钟', g:'daily', f:'腰', n:'走路', d:'累计 30 分钟；每坐 30–45 分钟起来 2–3 分钟', c:'久坐要定时起身，起身时顺便做几次收下巴。'},
+  {id:'child', s:'30 秒，2 次', g:'relief', f:'腰', n:'婴儿式', d:'30 秒 × 2', c:'跪坐，上身往前趴，手往前伸，下背放松。往前弯的方向你会舒服。'},
+  {id:'knees', s:'30 秒，2 次', g:'relief', f:'腰', n:'仰卧抱膝', d:'30 秒 × 2', c:'仰卧，双手把膝盖抱向胸口，轻轻左右晃。'},
 ];
 const fixDone = (id, date=curDate) => (db.fix[date]||[]).includes(id);
 function toggleFix(id){
@@ -563,23 +563,21 @@ function toggleFix(id){
   if(!a.length) delete db.fix[curDate];
   save(); render();
 }
-let openFix = null;
+let fixTab = 'warm';
+const NOTES = [
+  ['原则',['后仰、久站会疼，往前弯缓解：不拱腰，核心顶住','多做划船和面拉，每天收下巴，放松胸肌']],
+  ['先别做',['杠铃深蹲、罗马尼亚硬拉，换成保加利亚深蹲、坐姿腿弯举','山羊挺身、站姿过头推举','俯卧腿弯举；站姿提踵时挺肚子','卧推时大幅拱腰','趴着睡']],
+  ['恢复深蹲硬拉',['腰连续 2 周不疼不麻再开始','顺序：哈克深蹲、高脚杯深蹲、空杆罗马尼亚硬拉']],
+  ['平时习惯',['屏幕上沿和眼睛差不多高，看手机时举起来','久站时一只脚踩矮台阶，两脚轮换','侧睡两腿夹枕头，平躺膝下垫枕头','搬东西时先屈髋屈膝蹲下去']],
+  ['何时就医',['疼痛放射到屁股、大腿或小腿，腿发麻或没力气','走一段路腿就酸胀，要停下才能继续','晚上躺着也疼，换姿势不缓解','大小便异常或会阴部发麻，马上去急诊','这里都是一般建议，不能代替医生的诊断']],
+];
 function viewFix(){
-  const days = [...Array(7)].map((_,i)=>addDays(curDate,-i)).filter(d=>(db.fix[d]||[]).length).length;
-  const n = (db.fix[curDate]||[]).length, wl = FIX.filter(f=>f.g==='warm'&&!fixDone(f.id)).length;
-  const item = f => `<div class="li ic" style="align-items:flex-start"><button class="check ${fixDone(f.id)?'done':''}" onclick="toggleFix('${f.id}')" aria-label="${fixDone(f.id)?'取消':'完成'} ${f.n}">${fixDone(f.id)?tick():''}</button>
-      <button class="grow" onclick="openFix=openFix==='${f.id}'?null:'${f.id}';render()" aria-expanded="${openFix===f.id}"><div class="t">${f.n.replace(/（.*）/,'')}</div><div class="s">${f.d}</div>${openFix===f.id?`<div class="more">${f.c}</div>`:''}</button></div>`;
-  const group = (g, title) => `<h2 class="sec">${title}</h2><div class="card list">${FIX.filter(f=>f.g===g).map(item).join('')}</div>`;
-  const more = (t, a) => `<details><summary>${t}${chev('r')}</summary><div><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul></div></details>`;
-  return weekStrip(d=>(db.fix[d]||[]).length,'var(--te)') + lead(wl?`热身还差 ${wl} 个`:'热身做完了', `今天做了 ${n} 项，最近 7 天做了 ${days} 天。点动作名看做法。`)
-  + group('warm','训练前') + group('daily','每天') + group('relief','腰不舒服时')
-  + `<h2 class="sec">记住这些</h2><div class="card list">
-  ${more('腰和体态的原则',['后仰、久站会疼，往前弯缓解：不拱腰，核心顶住','多做划船和面拉，每天收下巴，放松胸肌'])}
-  ${more('腰痛期先别做',['杠铃深蹲、罗马尼亚硬拉，换成保加利亚深蹲、坐姿腿弯举','山羊挺身、站姿过头推举','俯卧腿弯举；站姿提踵时挺肚子','卧推时大幅拱腰','趴着睡'])}
-  ${more('平时习惯',['屏幕上沿和眼睛差不多高，看手机时举起来','久站时一只脚踩矮台阶，两脚轮换','侧睡两腿夹枕头，平躺膝下垫枕头','搬东西时先屈髋屈膝蹲下去'])}
-  ${more('出现这些尽快就医',['疼痛放射到屁股、大腿或小腿，腿发麻或没力气','走一段路腿就酸胀，要停下才能继续','晚上躺着也疼，换姿势不缓解','大小便异常或会阴部发麻，马上去急诊'])}</div>
-  <p class="mut small foot">这些是一般建议，不能代替医生的诊断</p>`;
+  return weekStrip(d=>(db.fix[d]||[]).length,'var(--te)')
+  + `<div class="seg" style="margin-bottom:10px">${[['warm','训练前'],['daily','每天'],['relief','腰不舒服']].map(([g,t])=>{ const a = FIX.filter(f=>f.g===g); return `<button class="num ${g===fixTab?'on':''}" onclick="fixTab='${g}';render()">${t} ${a.filter(f=>fixDone(f.id)).length}/${a.length}</button>`; }).join('')}</div>
+  <div class="mods">${FIX.filter(f=>f.g===fixTab).map(f=>`<div class="mod fx ${fixDone(f.id)?'done':''}"><button class="m" onclick="toggleFix('${f.id}')" aria-pressed="${fixDone(f.id)}"><span class="check">${fixDone(f.id)?tick(13):''}</span><div class="t">${f.n.replace(/（.*）/,'')}</div><em>${f.s}</em></button><button class="info" onclick="fixTip('${f.id}')" aria-label="${f.n} 做法">${infoI}</button></div>`).join('')}</div>
+  <div class="card list" style="margin-top:16px">${NOTES.map(([t],i)=>`<button class="li" onclick="openSheet(NOTES[${i}][0], '<ul>'+NOTES[${i}][1].map(x=>'<li>'+x+'</li>').join('')+'</ul>')"><span>${t}</span>${chev('r')}</button>`).join('')}</div>`;
 }
+function fixTip(id){ const f = FIX.find(x=>x.id===id); openSheet(f.n, `<p class="mut">${f.d}</p><p>${f.c}</p>`); }
 // ---------- 组间休息计时（主动作 2.5 分钟，其余 90 秒）----------
 let restEnd = 0, restTotal = 0, restTick = null, audio = null;
 function startRest(sec){
@@ -598,87 +596,83 @@ function beep(){
 function drawRest(){
   const el = $('#rest'), left = Math.round((restEnd - Date.now())/1000);
   if(left <= 0){
-    if(!el.classList.contains('done')){ beep(); el.className='glass show done'; el.innerHTML = `<span class="lbl" style="color:var(--fg);font-weight:600">休息好了，开始下一组</span><button onclick="stopRest()">关闭</button>`; }
+    if(!el.classList.contains('done')){ beep(); el.className='glass show done'; el.innerHTML = `<span class="lbl" style="color:var(--fg);font-weight:600">休息好了</span><button onclick="stopRest()">关闭</button>`; }
     if(left < -15) stopRest();
     return;
   }
   const m = Math.floor(left/60), s = String(left%60).padStart(2,'0');
   el.className = 'glass show';
-  el.innerHTML = `<span class="clock num">${m}:${s}</span><span class="lbl">休息</span>
+  el.innerHTML = `<span class="clock num">${m}:${s}</span>
     <button onclick="restAdd(-30)">−30</button><button onclick="restAdd(30)">+30</button><button onclick="stopRest()">跳过</button>
     <div class="rbar"><i style="width:${Math.max(0,left/restTotal*100)}%"></i></div>`;
 }
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && restEnd) drawRest(); });
 
 // ---------- 饮食 ----------
-let addMode = 'quick', quickMeal = null;
+let addMode = 'quick', quickMeal = null, addMeal = '加餐';
+const DAY_MEALS = ['早餐','午餐','晚餐','加餐'];
+const mealOf = f => f.m || mealNow(new Date(f.ts)); // 旧记录没有餐次，按时间归
+const sum = (a,k) => Math.round(a.reduce((x,f)=>x+(f[k]||0),0));
+const dayTotal = () => { const a = db.food.filter(f=>f.date===curDate); return {p:sum(a,'p'), k:sum(a,'k')}; };
 function viewFood(){
-  const items = db.food.filter(f=>f.date===curDate).sort((a,b)=>a.ts-b.ts);
-  const total = Math.round(items.reduce((a,f)=>a+(f.p||0),0)), kcal = Math.round(items.reduce((a,f)=>a+(f.k||0),0));
-  const noK = items.filter(f=>f.k==null).length, left = PROTEIN_TARGET - total, ate = new Set(db.food.map(f=>f.date));
-  const val = f => f.p==null&&f.k==null ? '待估算' : `${f.p??'?'} g<br><span class="small">${f.k??'?'} kcal</span>`;
-  const item = f => { const ph = f.ph||[]; return `<button class="li ${ph.length?'meal':''}" onclick="openItem('${f.id}')"><div class="row"><div class="grow"><div class="t">${esc(f.n)}</div><div class="s num">${new Date(f.ts).toTimeString().slice(0,5)}${ph.length>3?`，${ph.length} 张照片`:''}</div></div><span class="end num">${val(f)}</span></div>
-    ${ph.length?`<div class="thumbs ${['','one','two'][ph.length]||''}">${ph.slice(0,3).map(photoImg).join('')}</div>`:''}</button>`; };
-  let h = weekStrip(d=>ate.has(d),'var(--gr)') + lead(!items.length ? (curDate===todayStr()?'今天吃了什么':'这天没有记录') : left>0 ? `蛋白质还差 ${left} g` : '蛋白质吃够了',
-      !items.length ? '点右下角相机拍一张，或者从下面选。' : noK ? `有 ${noK} 条没填热量，实际吃得更多。` : kcal<=KCAL_TARGET ? `热量离参考值还有 ${KCAL_TARGET-kcal} kcal。` : `热量比参考值多 ${kcal-KCAL_TARGET} kcal。`)
-  + `<div class="card rings"><svg viewBox="0 0 124 124" role="img" aria-label="蛋白质 ${total} / ${PROTEIN_TARGET} g，热量 ${kcal} / ${KCAL_TARGET} kcal">${arc(54,14,total/PROTEIN_TARGET,'var(--gr)')}${arc(37,14,kcal/KCAL_TARGET,'var(--or)')}</svg>
-    <div class="legend num"><div><span style="color:var(--gr-t)">蛋白质</span><b>${total}<small> / ${PROTEIN_TARGET} g</small></b></div><div><span style="color:var(--or-t)">热量</span><b>${kcal}<small> / ${KCAL_TARGET} kcal</small></b></div></div></div>`;
-  if(items.length) h += `<h2 class="sec">${curDate===todayStr()?'今天':'这天'}吃的</h2><div class="card list">${items.map(item).join('')}</div>`;
-  h += `<h2 class="sec">添加</h2><div class="seg" style="margin-bottom:12px">${[['quick','常吃的'],['est','查食物'],['own','自己填']].map(([k,v])=>`<button class="${k===addMode?'on':''}" onclick="addMode='${k}';render()">${v}</button>`).join('')}</div>`;
+  const items = db.food.filter(f=>f.date===curDate).sort((a,b)=>a.ts-b.ts), t = dayTotal(), ate = new Set(db.food.map(f=>f.date));
+  const val = f => f.p==null&&f.k==null ? '待估算' : `${f.k??'?'} kcal &nbsp;<b>${f.p??'?'} g</b>`;
+  const row = f => { const ph = f.ph||[]; return `<button class="fd" onclick="openItem('${f.id}')">${ph.length?`<span class="th">${photoImg(ph[0])}${ph.length>1?`<i class="num">${ph.length}</i>`:''}</span>`:''}<span class="grow cut">${esc(ph.length&&DAY_MEALS.includes(f.n)?'照片':f.n)}</span><span class="end num">${val(f)}</span></button>`; };
+  const big = (n,v,max,u,c) => `<div class="c num"><span style="color:${c}">${n}</span><b class="v">${v}<small> / ${max} ${u}</small></b></div>`;
+  return weekStrip(d=>ate.has(d),'var(--gr)')
+  + `<div class="card rings"><svg viewBox="0 0 124 124" role="img" aria-label="蛋白质 ${t.p} / ${PROTEIN_TARGET} g，热量 ${t.k} / ${KCAL_TARGET} kcal">${arc(54,13,t.p/PROTEIN_TARGET,'var(--gr)')}${arc(37,13,t.k/KCAL_TARGET,'var(--or)')}</svg>${big('蛋白质',t.p,PROTEIN_TARGET,'g','var(--gr-t)')}${big('热量',t.k,KCAL_TARGET,'','var(--or-t)')}</div>`
+  + DAY_MEALS.map(m=>{ const a = items.filter(f=>mealOf(f)===m);
+    return `<div class="card meal"><div class="hd"><b>${m}</b>${a.some(f=>f.p!=null)?`<span class="mut num small">${sum(a,'p')} g</span>`:''}<button class="pl" onclick="addMeal='${m}';quickMeal=null;${go('add')}" aria-label="添加${m}">${plusI(20)}</button></div>${a.map(row).join('')}</div>`; }).join('');
+}
+function viewAdd(){
+  let h = `<div class="seg" style="margin-bottom:10px">${[['quick','常吃'],['est','查找'],['own','手填']].map(([k,v])=>`<button class="${k===addMode?'on':''}" onclick="addMode='${k}';render()">${v}</button>`).join('')}</div>`;
   if(addMode==='est') return h + viewEstimate();
-  if(addMode==='own') return h + `<div class="card"><input class="field" id="fn" placeholder="吃了什么" aria-label="吃了什么">
-    <div class="two" style="margin-top:10px"><input class="field" id="fp" type="number" inputmode="decimal" placeholder="蛋白质 g" aria-label="蛋白质 g"><input class="field" id="fk" type="number" inputmode="decimal" placeholder="热量 kcal" aria-label="热量 kcal"></div>
-    <div class="row" style="margin:14px 0"><label class="row grow"><input type="checkbox" id="fsave" style="width:20px;height:20px">存到常吃的</label><select class="field" id="fc" style="width:auto" aria-label="存到哪一餐">${MEALS.map(m=>`<option>${m}</option>`).join('')}</select></div>
+  if(addMode==='own') return h + `<div class="card"><input class="field" id="fn" placeholder="名称" aria-label="名称">
+    <div class="two" style="margin-top:8px"><input class="field" id="fp" type="number" inputmode="decimal" placeholder="蛋白质 g" aria-label="蛋白质 g"><input class="field" id="fk" type="number" inputmode="decimal" placeholder="热量 kcal" aria-label="热量 kcal"></div>
+    <div class="row" style="margin:12px 0;height:44px"><label class="row grow"><input type="checkbox" id="fsave" style="width:20px;height:20px">存为常吃</label><select class="field" id="fc" style="width:auto" aria-label="存到哪一类">${MEALS.map(m=>`<option ${m===addMeal?'selected':''}>${m}</option>`).join('')}</select></div>
     <button class="big" onclick="addCustom()">记录</button></div>`;
-  const has = [...new Set([mealNow(), ...MEALS])].filter(m=>db.presets.some(p=>p.c===m)), // 这一餐排最前
-     m = has.includes(quickMeal) ? quickMeal : has.includes(mealNow()) ? mealNow() : has.includes('午餐') ? '午餐' : has[0];
-  return h + `<div class="card list"><div class="chips scroll" style="margin:0;padding:12px 20px 8px">${has.map(x=>`<button class="chip ${x===m?'on':''}" onclick="quickMeal='${x}';render()">${x}</button>`).join('')}</div>
-    ${db.presets.map((p,i)=>p.c!==m?'':`<button class="li" id="pf${i}" onclick="addFood(${i})"><div class="grow"><div class="t">${esc(p.n)}</div><div class="s num">${p.p} g 蛋白质${p.k!=null?`，${p.k} kcal`:''}</div></div><span class="plus">${line('M12 6v12M6 12h12',18)}</span></button>`).join('')}</div>`;
+  const has = [...new Set([addMeal, ...MEALS])].filter(m=>db.presets.some(p=>p.c===m)), m = has.includes(quickMeal) ? quickMeal : has[0]; // 这一餐排最前
+  return h + `<div class="card" style="padding-bottom:4px"><div class="chips scroll">${has.map(x=>`<button class="chip ${x===m?'on':''}" onclick="quickMeal='${x}';render()">${x==='米饭和素菜'?'饭和菜':x}</button>`).join('')}</div>
+    ${db.presets.map((p,i)=>p.c!==m?'':`<button class="fd" id="pf${i}" style="padding:4px 0;min-height:44px" onclick="addFood(${i})"><span class="grow cut">${esc(p.n)}</span><span class="end num">${p.k!=null?`${p.k} kcal &nbsp;`:''}<b>${p.p} g</b></span><span style="color:var(--tint)">${plusI()}</span></button>`).join('')}</div>`;
 }
 // 按分量估算：选食物 → 选数量和单位 → 自动算蛋白质和热量
-let est = {g:'常用', i:null, qty:1, unit:'g', q:''};
-const foodChips = () => FOODS.map((f,i)=>(est.q ? !f.n.includes(est.q) : f.g!==est.g)?'':`<button class="chip ${i===est.i?'on':''}" onclick="pickFood(${i})">${esc(f.n)}</button>`).join('') || '<span class="mut small">没找到。可以把吃的东西发给 Claude 估算，再用「自己填」记</span>';
+let estNotes = [], est = {g:'常用', i:null, qty:1, unit:'g', q:''};
+const foodChips = () => FOODS.map((f,i)=>(est.q ? !f.n.includes(est.q) : f.g!==est.g)?'':`<button class="chip ${i===est.i?'on':''}" onclick="pickFood(${i})">${esc(f.n)}</button>`).join('') || '<span class="mut small">没找到，用「手填」记</span>';
 function viewEstimate(){
   const groups = [...new Set(['常用','小吃快餐','家常菜','火锅','烧烤', ...FOODS.map(f=>f.g)])];
   let h = `<div class="card">
-    <input class="field" style="margin-bottom:12px" aria-label="搜索食物" placeholder="搜索手抓饼、汉堡、炸鸡" value="${esc(est.q)}" oninput="est.q=this.value.trim();$('#foodchips').innerHTML=foodChips()">
-    <div class="chips scroll" id="groups" style="margin-bottom:14px">${groups.map(g=>`<button class="chip ${g===est.g&&!est.q?'on':''}" onclick="est.g='${g}';est.q='';est.i=null;render()">${g}</button>`).join('')}</div>
+    <input class="field" style="margin-bottom:10px" aria-label="搜索食物" placeholder="搜索" value="${esc(est.q)}" oninput="est.q=this.value.trim();$('#foodchips').innerHTML=foodChips()">
+    <div class="chips scroll" id="groups">${groups.map(g=>`<button class="chip ${g===est.g&&!est.q?'on':''}" onclick="est.g='${g}';est.q='';est.i=null;render()">${g}</button>`).join('')}</div>
     <div class="chips" id="foodchips">${foodChips()}</div>`;
   if(est.i!=null){
     const f = FOODS[est.i], r = foodCalc(f, est.qty, est.unit);
     const units = [...Object.keys(f.u||{}), '两', 'g'];
-    const quick = est.unit==='g' ? [50,100,150,200] : [0.5,1,1.5,2,3];
-    h = `<div class="card" id="estcard"><div class="ct" style="margin-bottom:12px">${esc(f.n)}</div>
-      <div class="row"><div class="stepper tile grow" style="padding:6px">
-          <button onclick="estAdj(-1)" aria-label="减少">${line('M6 12h12',18)}</button><input class="num" type="number" inputmode="decimal" value="${est.qty}" onchange="est.qty=Math.max(0,parseFloat(this.value)||0);render()"><button onclick="estAdj(1)" aria-label="增加">${line('M12 6v12M6 12h12',18)}</button></div>
-        <div class="seg">${units.map(u=>`<button class="${u===est.unit?'on':''}" onclick="estUnit('${u}')" style="padding:0 11px">${u}</button>`).join('')}</div></div>
-      <div class="chips" style="margin-top:8px">${quick.map(q=>`<button class="chip ${q===est.qty?'on':''}" onclick="est.qty=${q};render()">${q} ${est.unit}</button>`).join('')}</div>
-      <div style="margin-top:12px"><b class="num" style="font-size:28px;line-height:34px;font-weight:600">${r.p} g</b> <span class="mut">蛋白质</span> &nbsp;<b class="num" style="font-size:28px;line-height:34px;font-weight:600">${r.k}</b> <span class="mut">kcal</span>
-        <span class="mut small"> · 约 ${Math.round(r.grams)} g${/面条/.test(f.n)?' 生面':''}</span></div>
-      <button class="big" style="margin:14px 0 4px" onclick="addEst()">记录 ${esc(f.n.replace(/（.*）/,''))} ${est.qty}${est.unit}</button>
-      ${f.u&&f.u['掌心']?'<div class="mut small" style="margin-top:6px">一掌心 ≈ 100 g 熟肉（手掌大小、一指厚，不含手指）</div>':''}
-      ${f.u&&f.u['满碗']?'<div class="mut small" style="margin-top:6px">满碗 = 食堂那种口径 13–14 cm 的锥形饭碗装平 ≈ 280 g。碗底小，米饭大多在上半截：冒尖约 1.3 碗；低于碗口一指约 0.7 碗；只到碗壁 2/3 高约 0.5 碗；只到一半高约 0.35 碗</div>':''}
-      ${f.u&&f.u['格']?'<div class="mut small" style="margin-top:6px">一格 = 分格盘的一格装满 ≈ 140 g；汤汁多、油亮的菜热量会更高</div>':''}
-      ${f.h?'<div class="mut small" style="margin-top:6px">'+f.h+'</div>':''}
-      <div class="mut small" style="margin-top:6px">${f.s?'数据：台湾食药署食品营养成分资料库，按可食部分计':f.g==='常用'?'常用份量，按《中国食物成分表》常见值整理':'外食估算值，店家做法不同可能差 ±20%'}</div>
+    const notes = [f.u&&f.u['掌心']&&'一掌心约 100 g 熟肉（手掌大小、一指厚，不含手指）', f.u&&f.u['满碗']&&'满碗是食堂那种口径 13–14 cm 的锥形饭碗装平，约 280 g。冒尖约 1.3 碗；低于碗口一指约 0.7 碗；只到碗壁 2/3 高约 0.5 碗；只到一半高约 0.35 碗',
+      f.u&&f.u['格']&&'一格是分格盘的一格装满，约 140 g；汤汁多、油亮的菜热量会更高', f.h, f.s?'数据来自台湾食药署食品营养成分资料库，按可食部分计':f.g==='常用'?'按《中国食物成分表》常见值整理':'外食估算值，店家做法不同可能差 ±20%'].filter(Boolean);
+    estNotes = notes;
+    h = `<div class="card" id="estcard"><div class="row" style="margin:-8px -8px 4px 0"><span class="ct grow cut">${esc(f.n)}</span><button class="info" onclick="openSheet('分量说明','<ul>'+estNotes.map(x=>'<li>'+x+'</li>').join('')+'</ul>')" aria-label="分量说明">${infoI}</button></div>
+      <div class="row"><div class="tile stepper grow">
+          <button onclick="estAdj(-1)" aria-label="减少">${minusI}</button><input class="num" type="number" inputmode="decimal" aria-label="数量" value="${est.qty}" onchange="est.qty=Math.max(0,parseFloat(this.value)||0);render()"><button onclick="estAdj(1)" aria-label="增加">${plusI(16)}</button></div>
+        <div class="seg">${units.map(u=>`<button class="${u===est.unit?'on':''}" onclick="estUnit('${u}')">${u}</button>`).join('')}</div></div>
+      <div class="row num" style="margin-top:12px"><div class="grow"><b class="v">${r.p}<small> g 蛋白质</small></b> &nbsp; <b class="v">${r.k}<small> kcal</small></b></div><button class="big" style="width:84px" onclick="addEst()">记录</button></div>
     </div>` + h;
   }
   return h + '</div>';
 }
-function mealNow(){ const h = new Date().getHours(); return h<10?'早餐':h<14?'午餐':h<18?'加餐':'晚餐'; }
-function pickFood(i){ const u = Object.keys(FOODS[i].u||{})[0]; est.i = i; est.unit = u || '两'; est.qty = u ? 1 : 2; render(); $('#estcard').scrollIntoView({block:'center', behavior:'smooth'}); }
+function mealNow(d=new Date()){ const h = d.getHours(); return h<10?'早餐':h<14?'午餐':h<18?'加餐':'晚餐'; }
+function pickFood(i){ const u = Object.keys(FOODS[i].u||{})[0]; est.i = i; est.unit = u || '两'; est.qty = u ? 1 : 2; render(); scrollTo({top:0, behavior:'smooth'}); }
 function estUnit(u){ if(u===est.unit) return; const f = FOODS[est.i], g = foodCalc(f, est.qty, est.unit).grams;
   est.unit = u; const per = foodCalc(f, 1, u).grams; est.qty = u==='g' ? Math.round(g) : Math.round(g/per*2)/2; render(); }
 function estAdj(d){ const step = est.unit==='g' ? 10 : 0.5; est.qty = Math.max(0, +(est.qty + d*step).toFixed(1)); render(); }
 function addEst(){
   const f = FOODS[est.i], r = foodCalc(f, est.qty, est.unit);
   if(!r.grams) return toast('数量不能为 0');
-  const e = {id:uid(), date:curDate, n:`${f.n} ${est.qty}${est.unit}`, p:r.p, k:r.k, ts:Date.now()};
+  const e = {id:uid(), date:curDate, n:`${f.n} ${est.qty}${est.unit}`, p:r.p, k:r.k, m:addMeal, ts:Date.now()}; est.i = null;
   db.food.push(e); save(); render();
   toast(`已记录 ${e.n}`, ()=>{ db.food = db.food.filter(x=>x.id!==e.id); });
 }
 function addFood(i){
-  const p = db.presets[i], f = {id:uid(), date:curDate, n:p.n, p:p.p, k:p.k, ts:Date.now()};
+  const p = db.presets[i], f = {id:uid(), date:curDate, n:p.n, p:p.p, k:p.k, m:addMeal, ts:Date.now()};
   db.food.push(f); save(); render();
   const b = $('#pf'+i); b && b.classList.add('flash');
   toast(`已记录 ${p.n}`, ()=>{ db.food = db.food.filter(x=>x.id!==f.id); });
@@ -686,9 +680,9 @@ function addFood(i){
 function addCustom(){
   const n=$('#fn').value.trim(), p=parseFloat($('#fp').value)||0, kv=parseFloat($('#fk').value), c=$('#fc').value;
   const k = isNaN(kv) ? undefined : kv;
-  if(!n) return toast('先填吃了什么');
+  if(!n) return toast('先填名称');
   if($('#fsave').checked) db.presets.push({n, p, k, c});
-  const f = {id:uid(), date:curDate, n, p, k, ts:Date.now()};
+  const f = {id:uid(), date:curDate, n, p, k, m:addMeal, ts:Date.now()};
   db.food.push(f); save(); render();
   toast(k==null ? `已记录 ${n}，没填热量` : `已记录 ${n}`, ()=>{ db.food = db.food.filter(x=>x.id!==f.id); });
 }
@@ -734,7 +728,7 @@ async function addPhotos(input, toId){
     // 一顿饭分几次拍，30 分钟内的算同一条
     let f = toId ? db.food.find(x=>x.id===toId) : db.food.find(x=>x.date===date && x.ph && x.k==null && now-x.ts < 18e5);
     const isNew = !f;
-    if(isNew){ f = {id:uid(), date, n: date===todayStr() ? mealNow() : '补记一餐', p:null, ts:now, ph:[]}; db.food.push(f); }
+    if(isNew){ const m = tab==='add' ? addMeal : mealNow(); f = {id:uid(), date, n:m, m, p:null, ts:now, ph:[]}; db.food.push(f); }
     f.ph = [...(f.ph||[]), ...ids]; save();
     if(toId) return openItem(toId);
     tab = 'food'; render(); scrollTo(0,0);
@@ -756,17 +750,19 @@ function openItem(id){
   const f = db.food.find(x=>x.id===id); if(!f) return;
   const wasOpen = sheetId===id, ph = f.ph||[]; sheetId = id;
   $('#sheet').innerHTML = `<div class="in ${wasOpen?'still':''}" role="dialog" aria-label="饮食详情">
-    <div class="row"><b class="grow" style="font-size:22px;line-height:28px">${esc(f.n)}</b><button class="ok44" onclick="closeItem()" aria-label="完成">${tick(22)}</button></div>
-    ${ph.length?`<div class="shots">${ph.map(p=>`<div>${photoImg(p)}<button onclick="removePhoto('${esc(p)}')">删除</button></div>`).join('')}</div>`:''}
-    <div class="row" style="margin:12px 0"><label class="ghost grow act">${ph.length?'再加照片':'加照片'}<input type="file" accept="image/*" multiple hidden onchange="commitItem();addPhotos(this,'${f.id}')"></label>
-      ${ph.length?`<button class="ghost grow" onclick="sharePhotos()">发给 Claude 估算</button>`:''}</div>
-    <label class="lab" for="sn">吃了什么</label><input class="field" id="sn" value="${esc(f.n)}" style="margin-bottom:14px">
-    <div class="two"><div><label class="lab" for="sp">蛋白质 g</label><input class="field num" id="sp" type="number" inputmode="decimal" value="${f.p??''}" placeholder="不知道就空着"></div>
-      <div><label class="lab" for="sk">热量 kcal</label><input class="field num" id="sk" type="number" inputmode="decimal" value="${f.k??''}" placeholder="不知道就空着"></div></div>
-    <button class="ghost danger" style="margin-top:12px" onclick="const id=sheetId;closeItem();delFood(id)">删除这条记录</button>
+    <div class="row"><b class="tt grow cut">${esc(f.n)}</b><button class="ok44" onclick="closeItem()">完成</button></div>
+    ${ph.length?`<div class="shots">${ph.map(p=>`<div>${photoImg(p)}<button onclick="removePhoto('${esc(p)}')" aria-label="删除照片">${line('M7 7l10 10M17 7L7 17',18)}</button></div>`).join('')}</div>`:''}
+    <div class="seg" style="margin:4px 0 8px">${DAY_MEALS.map(m=>`<button class="${m===mealOf(f)?'on':''}" onclick="setMeal('${m}')">${m}</button>`).join('')}</div>
+    <div class="row" style="margin-bottom:12px"><label class="ghost grow act">加照片<input type="file" accept="image/*" multiple hidden onchange="commitItem();addPhotos(this,'${f.id}')"></label>
+      ${ph.length?`<button class="ghost grow" onclick="sharePhotos()">让 Claude 估算</button>`:''}</div>
+    <label class="lab" for="sn">名称</label><input class="field" id="sn" value="${esc(f.n)}" style="margin-bottom:10px">
+    <div class="two"><div><label class="lab" for="sp">蛋白质 g</label><input class="field num" id="sp" type="number" inputmode="decimal" value="${f.p??''}" placeholder="可不填"></div>
+      <div><label class="lab" for="sk">热量 kcal</label><input class="field num" id="sk" type="number" inputmode="decimal" value="${f.k??''}" placeholder="可不填"></div></div>
+    <button class="ghost danger" style="margin-top:12px" onclick="const id=sheetId;closeItem();delFood(id)">删除</button>
   </div>`;
   $('#sheet').className = 'show'; document.body.style.overflow = 'hidden'; fillPhotos();
 }
+function setMeal(m){ commitItem(); const f = db.food.find(x=>x.id===sheetId); if(DAY_MEALS.includes(f.n)) f.n = m; f.m = m; save(); openItem(sheetId); }
 function commitItem(){
   const f = db.food.find(x=>x.id===sheetId); if(!f || !$('#sn')) return;
   const v = s => { const n = parseFloat($(s).value); return isNaN(n)||n<0 ? null : n; };
@@ -795,26 +791,26 @@ function viewBody(){
   const hrs = sleepHours(b.bed, b.wake);
   const lw = lastBody('weight', curDate), lwa = lastBody('waist', curDate);
   const scale = (k, from, to) => `<div class="scale">${Array.from({length:to-from+1},(_,j)=>from+j).map(v=>`<button class="num ${b[k]===v?'on':''}" aria-pressed="${b[k]===v}" onclick="setBody('${k}',${b[k]===v?'null':v})">${v}</button>`).join('')}</div>`;
-  const f = (t, sub, el) => `<div class="fl"><div><div>${t}</div>${sub?`<div class="mut small">${sub}</div>`:''}</div>${el}</div>`;
-  const inp = (k, type, ph) => `<input type="${type}" ${type==='number'?'inputmode="decimal" step="0.1"':''} value="${b[k]??''}" placeholder="${ph||''}" aria-label="${k}" onchange="setBody('${k}',this.value)">`;
-  return weekStrip(d=>!!db.body[d],'var(--in)') + lead(hrs==null ? '昨晚睡得怎么样' : `睡了 ${fmt1(hrs)} 小时`, hrs==null ? '填上床和起床时间，自动算时长。' : hrs<7 ? '不到 7 小时，今晚早点睡。' : '睡够 7 小时了。')
-  + `<div class="card list">${f('昨晚上床','',inp('bed','time'))}${f('今早起床','',inp('wake','time'))}</div>
-  <h2 class="sec">测量</h2><div class="card list">${f('晨重', lw!=null?`上次 ${lw} kg`:'起床后、吃喝前', inp('weight','number','kg'))}${f('腰围', lwa!=null?`上次 ${lwa} cm`:'每周一次，肚脐高度', inp('waist','number','cm'))}</div>
-  <h2 class="sec">感觉</h2><div class="card list">${f('精力','1 很差，5 很好',scale('energy',1,5))}${f('腿酸','0 不酸，4 很酸',scale('sore',0,4))}
-    ${f('今天吃得油','',`<button class="switch ${b.oily?'on':''}" role="switch" aria-checked="${!!b.oily}" onclick="setBody('oily',${!b.oily})" aria-label="今天吃得油"></button>`)}
-    <div class="fl"><input class="field" style="margin:4px 0" value="${esc(b.note||'')}" placeholder="备注，如聚餐、爬山、不舒服" aria-label="备注" onchange="setBody('note',this.value)"></div></div>`;
+  const t = (k, name) => `<input class="num" type="time" value="${b[k]??''}" aria-label="${name}" onchange="setBody('${k}',this.value)">`;
+  const n = (k, name, u, last) => `<label class="mod"><span class="k">${name} ${u}</span><input class="inp num" type="number" inputmode="decimal" step="0.1" value="${b[k]??''}" placeholder="${last??'—'}" onchange="setBody('${k}',this.value)"></label>`;
+  return weekStrip(d=>!!db.body[d],'var(--in)')
+  + `<div class="mods"><div class="mod wide row"><div class="grow"><span class="k">睡眠</span><b class="v num" ${hrs!=null&&hrs<7?'style="color:var(--or-t)"':''}>${hrs==null?'—':fmt1(hrs)}<small> 小时</small></b></div><div class="times">${t('bed','昨晚上床时间')}${chev('r')}${t('wake','今早起床时间')}</div></div>
+    ${n('weight','晨重','kg',lw)}${n('waist','腰围','cm',lwa)}</div>
+  <div class="card list"><div class="li"><span>精力</span>${scale('energy',1,5)}</div><div class="li"><span>腿酸</span>${scale('sore',0,4)}</div>
+    <div class="li"><span>吃得油</span><button class="switch ${b.oily?'on':''}" role="switch" aria-checked="${!!b.oily}" onclick="setBody('oily',${!b.oily})" aria-label="今天吃得油"></button></div></div>
+  <input class="field" style="background:var(--card)" value="${esc(b.note||'')}" placeholder="备注" aria-label="备注" onchange="setBody('note',this.value)">`;
 }
 function setBody(k, v){
   const b = Object.assign({}, db.body[curDate]);
   if(k==='weight'||k==='waist'){ v = v===''?null:parseFloat(v); if(v!=null && isNaN(v)) v=null; }
   if(v===null || v==='' || v===false) delete b[k]; else b[k]=v;
   if(Object.keys(b).length) db.body[curDate]=b; else delete db.body[curDate];
-  save(); render(); toast('已保存');
+  save(); render();
 }
 
 // ---------- 趋势 ----------
 function lineChart(title, pts, opt={}){ // pts: [{x:'YYYY-MM-DD', y, y2?}]，c 为这项数据的颜色
-  if(pts.length<2) return `<div class="card"><div class="ct">${title}</div><div class="mut">记满 2 天后显示曲线</div></div>`;
+  if(pts.length<2) return `<div class="card"><div class="ct">${title}</div><div class="empty">记满 2 天显示</div></div>`;
   const c = opt.c||'var(--tint)', W=620,H=270,L=6,R=74,T=14,B=42;
   const xs=pts.map(p=>new Date(p.x+'T00:00').getTime()), ys=pts.flatMap(p=>[p.y,p.y2]).filter(v=>v!=null);
   let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
@@ -822,8 +818,8 @@ function lineChart(title, pts, opt={}){ // pts: [{x:'YYYY-MM-DD', y, y2?}]，c �
   if(y1===y0){y1+=1;y0-=1;} const pad=(y1-y0)*.12; y0-=pad; y1+=pad;
   const X=t=>L+(t-x0)/(x1-x0||1)*(W-L-R), Y=v=>T+(1-(v-y0)/(y1-y0))*(H-T-B);
   const k = opt.y2 ? 'y2' : 'y', path = pts.map((p,i)=>`${X(xs[i]).toFixed(1)},${Y(p[k]).toFixed(1)}`).join(' ');
-  const end = pts[pts.length-1], ex = X(xs[xs.length-1]), gid = 'g'+Math.random().toString(36).slice(2,7), md = s=>`${+s.slice(5,7)}月${+s.slice(8)}日`;
-  return `<div class="card"><div class="ct">${title}</div>${opt.sub?`<div class="mut">${opt.sub}</div>`:''}<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}，最近 ${fmt1(end[k])}">
+  const end = pts[pts.length-1], ex = X(xs[xs.length-1]), gid = 'g'+Math.random().toString(36).slice(2,7), md = s=>`${+s.slice(5,7)}/${+s.slice(8)}`;
+  return `<div class="card"><div class="ct">${title}</div><svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="最近 ${fmt1(end[k])}">
     <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${c}" stop-opacity=".25"/><stop offset="1" style="stop-color:${c}" stop-opacity="0"/></linearGradient></defs>
     ${[y0+pad,(y0+y1)/2,y1-pad].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1.5"/><text x="${W-R+12}" y="${Y(v)+8}">${+v.toFixed(1)}</text>`).join('')}
     ${opt.ref!=null?`<line x1="${L}" x2="${W-R}" y1="${Y(opt.ref)}" y2="${Y(opt.ref)}" stroke="var(--mut)" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>`:''}
@@ -839,10 +835,7 @@ function rolling(pts, days){
     return {...p, y2: win.reduce((a,q)=>a+q.y,0)/win.length}; });
 }
 function avgIn(pts, from, to){ const w = pts.filter(p=>p.x>=from && p.x<=to); return w.length ? w.reduce((a,p)=>a+p.y,0)/w.length : null; }
-function delta(cur, prev, unit){
-  if(cur==null||prev==null) return '还没有上周对比';
-  const d = cur-prev; return Math.abs(d)<0.05 ? '和上周一样' : `比上周${d>0?'多':'少'} ${fmt1(Math.abs(d))} ${unit}`;
-}
+const delta = (cur, prev) => { if(cur==null||prev==null) return '&nbsp;'; const d = +(cur-prev).toFixed(1); return !d ? '持平' : `${d>0?'↑':'↓'} ${Math.abs(d)}`; };
 // 1 kg 体重变化约对应 7700 kcal：用两周平均体重之差反推每天的热量缺口
 function dailyDeficit(wNow, wPrev){ return wNow==null||wPrev==null ? null : Math.round((wPrev - wNow) * 7700 / 7); }
 function deficitCard(wNow, wPrev, kcalPts, from, to){
@@ -850,18 +843,12 @@ function deficitCard(wNow, wPrev, kcalPts, from, to){
   const part = new Set(db.food.filter(f=>f.k==null).map(f=>f.date)); // 有没填热量的那天不算
   const kDays = kcalPts.filter(p=>p.x>=from && p.x<=to && !part.has(p.x));
   const intake = kDays.length>=5 ? kDays.reduce((a,p)=>a+p.y,0)/kDays.length : null;
-  let verdict;
-  if(d==null){ verdict='需要连续两周、每周至少 3 天的晨重'; }
-  else if(d < 100){ verdict='基本没有缺口，先少点油和汤汁，或多走路'; }
-  else if(d <= 600){ verdict='缺口合适，照现在这样吃'; }
-  else { verdict='缺口偏大，如果饿、累或训练退步，每天多吃 100–200 kcal'; }
-  return `<div class="kpi wide"><span style="--c:var(--or-t)">每天热量缺口</span>
-    <b class="num">${d==null?'—':(d>=0?d:'盈余 '+(-d))}<small> kcal</small></b>
-    <em>${verdict}</em>
-    ${intake!=null&&d!=null?`<em style="margin-top:4px">近 7 天约吃 ${Math.round(intake)} kcal，推算维持体重要 ${Math.round(intake + d)} kcal</em>`:''}
-    <em style="margin-top:4px">用两周平均体重之差推算，第 3 周起更准</em></div>`;
+  const verdict = d==null ? '' : d<100 ? '偏小' : d<=600 ? '合适' : '偏大';
+  const act = {'':'需要连续两周、每周至少 3 天的晨重。', '偏小':'先少点油和汤汁，或多走路。', '合适':'照现在这样吃。', '偏大':'如果饿、累或训练退步，每天多吃 100–200 kcal。'}[verdict];
+  gapNote = `<p>${act}</p>${intake!=null&&d!=null?`<p>近 7 天约吃 ${Math.round(intake)} kcal，维持体重约需 ${Math.round(intake + d)} kcal。</p>`:''}<p class="mut">用两周平均体重之差推算，第 3 周起更准。</p>`;
+  return `<button class="card" style="display:flex;width:100%;align-items:center" onclick="openSheet('每日热量缺口', gapNote)"><span class="grow">热量缺口</span><b class="v num">${d==null?'—':d}<small> kcal${verdict?' '+verdict:''}</small></b><span style="color:var(--faint);margin-left:8px;display:grid">${infoI}</span></button>`;
 }
-let chartEx = null;
+let chartEx = null, metric = 'weight', gapNote = '';
 function viewChart(){
   const t = todayStr(), w1 = addDays(t,-6), w0 = addDays(t,-13), w0e = addDays(t,-7);
   const days = Object.keys(db.body).sort();
@@ -877,32 +864,23 @@ function viewChart(){
   const pNow = avgIn(protein,w1,t), pHit = protein.filter(p=>p.x>=w1 && p.y>=PROTEIN_TARGET).length;
   const trainDays = new Set(db.sets.filter(s=>s.date>=w1 && s.date<=t).map(s=>s.date)).size;
   const lastWaist = waist.length ? waist[waist.length-1] : null;
-  const wd = waist.length>1 ? lastWaist.y - waist[0].y : null;
-  const dw = wNow!=null&&wPrev!=null ? wNow-wPrev : null;
-  let h = lead(wNow==null ? '记几天就能看到趋势' : dw==null ? `平均 ${fmt1(wNow)} kg` : Math.abs(dw)<.1 ? '体重基本没变' : dw<-1 ? '体重降得有点快' : dw<0 ? '体重在慢慢下降' : '体重比上周高一点',
-    wNow==null ? '早上称一次体重，填在「身体」页。' : `近 7 天平均 ${fmt1(wNow)} kg，${delta(wNow,wPrev,'kg')}。`)
-  + `<div class="kpis">
-    <div class="kpi"><span style="--c:var(--or-t)">训练</span><b class="num">${trainDays}<small> 次</small></b><em>${trainDays>=3?'达到每周 3 次':'目标每周 3 次'}</em></div>
-    <div class="kpi"><span style="--c:var(--gr-t)">蛋白质</span><b class="num">${pNow!=null?Math.round(pNow):'—'}<small> g/天</small></b><em>${pHit} 天达到 ${PROTEIN_TARGET} g</em></div>
-    <div class="kpi"><span style="--c:var(--in-t)">睡眠</span><b class="num">${sNow!=null?fmt1(sNow):'—'}<small> 小时</small></b><em>${delta(sNow,sPrev,'小时')}</em></div>
-    <div class="kpi"><span style="--c:var(--tint)">腰围</span><b class="num">${lastWaist?lastWaist.y:'—'}<small> cm</small></b><em>${wd!=null?(wd===0?'和开始时一样':`比开始时${wd<0?'少':'多'} ${fmt1(Math.abs(wd))} cm`):'每周量一次'}</em></div>
-    ${deficitCard(wNow, wPrev, kcalPts, w1, t)}
-  </div>`;
-  const exNames = [...new Set(db.sets.map(s=>s.ex))];
-  chartEx = exNames.includes(chartEx) ? chartEx : exNames[0];
-  h += `<h2 class="sec">曲线</h2>` + lineChart('晨重 kg', rolling(wPts,7), {y2:true, sub:'灰点是每天，线是 7 天平均'})
-    + lineChart('腰围 cm', waist)
-    + lineChart('睡眠 小时', sleep, {ref:7, c:'var(--in)', sub:'虚线是 7 小时'})
-    + lineChart('蛋白质 g', protein, {ref:PROTEIN_TARGET, y0:0, c:'var(--gr)', sub:`虚线是 ${PROTEIN_TARGET} g`})
-    + lineChart('热量 kcal', kcalPts, {ref:KCAL_TARGET, y0:0, c:'var(--or)', sub:`虚线是参考 ${KCAL_TARGET}。外食误差大，只看大致走向`});
-  if(exNames.length){
-    const exPts = {}; db.sets.filter(s=>s.ex===chartEx).forEach(s=>{ const e = s.w*(1+s.reps/30); exPts[s.date]=Math.max(exPts[s.date]||0, e); });
-    const isAssist = [...PLAN.A,...PLAN.B].some(e=>e.n===chartEx && e.assist);
-    h += `<h2 class="sec">动作进步</h2><select class="chartsel" aria-label="选择动作" onchange="chartEx=this.value;render()">${exNames.map(n=>`<option ${n===chartEx?'selected':''}>${esc(n)}</option>`).join('')}</select>`
-      + lineChart(esc(chartEx), Object.keys(exPts).sort().map(d=>({x:d, y:+exPts[d].toFixed(1)})),
-          {c:'var(--or)', sub: isAssist ? '辅助重量，往下走才是进步' : '按重量和次数估算的力量'});
-  }
-  return h;
+  const exNames = [...new Set(db.sets.map(s=>s.ex))], short = n => n.replace(/（.*）/,'');
+  chartEx = exNames.includes(chartEx) ? chartEx : exNames.map(n=>[n,new Set(db.sets.filter(s=>s.ex===n).map(s=>s.date)).size]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])[0]; // 默认看记录天数最多的
+  const isAst = n => [...PLAN.A,...PLAN.B].some(e=>e.n===n && e.assist);
+  // 普通动作画估算最大力量；辅助动作画当天最小辅助重量
+  const exPts = {}; db.sets.filter(s=>s.ex===chartEx).forEach(s=>{ const o = exPts[s.date]; exPts[s.date] = isAst(chartEx) ? Math.min(o??1e9, s.w) : Math.max(o??0, s.w*(1+s.reps/30)); });
+  const kNow = avgIn(kcalPts,w1,t), kPrev = avgIn(kcalPts,w0,w0e), r0 = v => v==null ? null : Math.round(v);
+  // 点哪个模块，上面就画哪条曲线
+  const M = {
+    weight:['体重', wNow==null?null:fmt1(wNow), 'kg', delta(wNow,wPrev), 'var(--tint)', ()=>lineChart('体重 kg', rolling(wPts,7), {y2:true})],
+    waist:['腰围', lastWaist&&lastWaist.y, 'cm', delta(lastWaist&&lastWaist.y, waist.length>1?waist[0].y:null), 'var(--tint)', ()=>lineChart('腰围 cm', waist)],
+    train:['训练', trainDays, '/ 3 次', '&nbsp;', 'var(--or)', ()=>exNames.length ? lineChart(`<select class="chartsel" aria-label="选择动作" onchange="chartEx=this.value;render()">${exNames.map(n=>`<option value="${esc(n)}" ${n===chartEx?'selected':''}>${esc(short(n))}${isAst(n)?'，辅助 kg，越低越好':'，估算力量 kg'} ▾</option>`).join('')}</select>`, Object.keys(exPts).sort().map(d=>({x:d, y:+exPts[d].toFixed(1)})), {c:'var(--or)'}) : lineChart('训练', [])],
+    sleep:['睡眠', sNow==null?null:fmt1(sNow), '小时', delta(sNow,sPrev), 'var(--in)', ()=>lineChart('睡眠 小时', sleep, {ref:7, c:'var(--in)'})],
+    protein:['蛋白质', r0(pNow), 'g', `${pHit} / 7 天达标`, 'var(--gr)', ()=>lineChart('蛋白质 g', protein, {ref:PROTEIN_TARGET, y0:0, c:'var(--gr)'})],
+    kcal:['热量', r0(kNow), 'kcal', delta(r0(kNow),r0(kPrev)), 'var(--or)', ()=>lineChart('热量 kcal', kcalPts, {ref:KCAL_TARGET, y0:0, c:'var(--or)'})],
+  };
+  return M[metric][5]() + `<div class="mods three num">${Object.entries(M).map(([k,[n,v,u,d,c]])=>`<button class="mod ${k===metric?'sel':''}" style="--c:${c}" onclick="metric='${k}';render()" aria-pressed="${k===metric}"><span class="k">${n}</span><b class="v">${v??'—'}<small> ${u}</small></b><em>${d}</em></button>`).join('')}</div>`
+    + deficitCard(wNow, wPrev, kcalPts, w1, t);
 }
 
 // ---------- 数据 ----------
@@ -935,8 +913,8 @@ async function backupPhotos(btn){
   try { const photos = {};
     for(const id of new Set(db.food.flatMap(f=>f.ph||[]))){ const u = await idbRun('readonly', s=>s.get(id)); if(u) photos[id] = u; }
     photoBackup = JSON.stringify({...db, photos});
-    btn.textContent = `准备好了，点这里保存（${(photoBackup.length/1048576).toFixed(1)} MB）`;
-  } catch(e){ btn.textContent = '连照片一起备份'; toast('照片读取失败，请再试一次'); }
+    btn.textContent = `点这里保存 ${(photoBackup.length/1048576).toFixed(1)} MB`;
+  } catch(e){ btn.textContent = '备份含照片'; toast('照片读取失败，请再试一次'); }
   btn.disabled = false;
 }
 function restore(input){
@@ -956,21 +934,23 @@ function restore(input){
       db=Object.assign({presets:DEFAULT_PRESETS,body:{},fix:{}},d); save(); render(); toast('已恢复'); } })
    .catch(e=>alert('读取失败：'+e.message));
 }
+function openPresets(){ openSheet('管理常吃', db.presets.map((p,i)=>`<div class="fd" style="padding:4px 0"><span class="grow cut">${esc(p.n)}</span><span class="end num">${p.p} g</span><button class="x" onclick="delPreset(${i})" aria-label="删除 ${esc(p.n)}">${line('M7 7l10 10M17 7L7 17',18)}</button></div>`).join('')); }
 function delPreset(i){
-  const p = db.presets[i]; db.presets.splice(i,1); save(); render();
-  toast(`已删除按钮 ${p.n}`, ()=>{ db.presets.splice(i,0,p); });
+  const p = db.presets[i]; db.presets.splice(i,1); save(); render(); const top = $('#sheet .in').scrollTop; openPresets(); $('#sheet .in').classList.add('still'); $('#sheet .in').scrollTop = top;
+  toast(`已删除按钮 ${p.n}`, ()=>{ db.presets.splice(i,0,p); if($('#sheet.show')) openPresets(); });
 }
 function viewData(){
   const since = db.lastBackup ? Math.round((new Date(todayStr())-new Date(db.lastBackup))/864e5) : null;
   const stale = since==null || since>7;
   const nPh = db.food.reduce((a,f)=>a+(f.ph||[]).length,0); photoBackup = null;
-  return lead('数据与备份', '记录只存在这台手机里，每周备份一次。') + `<div class="card"><div class="row" style="margin-bottom:16px"><b class="grow" style="font-weight:600">上次备份</b><span class="pill ${stale?'warn':''}">${since==null?'还没有备份过':since===0?'今天':since+' 天前'}</span></div>
+  const inApp = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  return `<div class="card"><div class="row" style="margin-bottom:12px"><span class="grow">上次备份</span><span class="${stale?'':'mut'}" ${stale?'style="color:var(--or-t)"':''}>${since==null?'从未':since===0?'今天':since+' 天前'}</span></div>
     <button class="big" onclick="backup()">备份</button>
-    ${nPh?`<button class="ghost" style="width:100%;margin-top:10px" onclick="backupPhotos(this)">连照片一起备份</button><p class="mut small" style="margin-top:8px;text-align:center">上面的备份不含照片。有 ${nPh} 张照片，换手机前用这个</p>`:''}
-    <label class="ghost act" style="width:100%;margin-top:10px">从备份恢复<input type="file" accept=".json,application/json" onchange="restore(this)" hidden></label></div>
-  <h2 class="sec">导出表格</h2><div class="card list">${[['sets','训练'],['food','饮食'],['body','身体和睡眠']].map(([k,v])=>`<button class="li" onclick="exportCSV('${k}')"><span class="grow">${v}</span><span style="color:var(--tint)">导出</span></button>`).join('')}</div>
-  <h2 class="sec">常吃的</h2><div class="card list">${db.presets.map((p,i)=>`<div class="li"><div class="grow"><div class="t">${esc(p.n)}</div><div class="s num">${p.c}，${p.p} g 蛋白质</div></div><button class="x" onclick="delPreset(${i})" aria-label="删除 ${esc(p.n)}">${line('M7 7l10 10M17 7L7 17',18)}</button></div>`).join('')}</div>
-  <p class="mut small foot">共 ${db.sets.length} 组训练、${db.food.length} 条饮食、${Object.keys(db.body).length} 天身体记录<br>部分食物数据来自台湾卫生福利部食品药物管理署「食品营养成分资料集」（政府资料开放授权条款第 1 版）</p>`;
+    <div class="row" style="margin-top:8px">${nPh?`<button class="ghost grow" onclick="backupPhotos(this)">备份含照片</button>`:''}<label class="ghost act grow">恢复<input type="file" accept=".json,application/json" onchange="restore(this)" hidden></label></div></div>
+  <div class="card list">${[['sets','导出训练'],['food','导出饮食'],['body','导出身体']].map(([k,v])=>`<button class="li" onclick="exportCSV('${k}')"><span>${v}</span>${chev('r')}</button>`).join('')}</div>
+  <div class="card list"><button class="li" onclick="openPresets()"><span>管理常吃</span><span class="row mut num">${db.presets.length}${chev('r')}</span></button>
+    <button class="li" onclick="openSheet('关于','<p>记录只存在这台手机里，建议每周备份一次。</p><p>主屏幕图标和浏览器里的数据是分开的，请固定用一个。</p><p class=mut>部分食物数据来自台湾卫生福利部食品药物管理署「食品营养成分资料集」（政府资料开放授权条款第 1 版）。</p>')"><span>关于</span>${chev('r')}</button></div>
+  ${inApp?'':'<p class="mut small" style="text-align:center;padding:8px">在浏览器里点分享，可添加到主屏幕</p>'}`;
 }
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
