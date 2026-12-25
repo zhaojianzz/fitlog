@@ -147,6 +147,7 @@ body:has(#rest.show) main{padding-bottom:calc(176px + env(safe-area-inset-bottom
 @keyframes up{from{transform:translateY(100%)}}
 .lab{display:block;color:var(--mut);font-size:13px;line-height:18px}
 .chips{display:flex;flex-wrap:wrap;margin:0 -4px}.chips .op{padding:0 4px}.chips .op span{box-shadow:inset 0 0 0 1px var(--ring);color:var(--fg)}.chips .op.on span{color:var(--bg);box-shadow:none}
+.ta{display:block;width:100%;height:96px;padding:12px 16px;border:0;border-radius:16px;background:var(--bg);color:var(--fg);font:inherit;font-size:16px;resize:none;-webkit-user-select:text;user-select:text}.ta:focus{outline:none}.ta::placeholder{color:#8d8b86}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin:0 -8px}.cal>span{height:28px;color:var(--mut);font-size:13px}
 .cal button{height:50px;display:flex;flex-direction:column;align-items:center;gap:2px}.cal b{width:34px;height:34px;line-height:34px;border-radius:50%;text-align:center;font-weight:400;font-size:16px}
 .cal .td b{color:var(--ye)}.cal .on b{background:var(--fg);color:var(--bg);font-weight:500}.cal i{width:2px;height:8px;border-radius:1px}.cal .did i{background:var(--fg)}
@@ -938,7 +939,8 @@ function viewBody(){
   ${ruler('bw',{label:'晨重 kg', get:()=>(db.body[date]||{}).weight, set:put, clear:()=>{ const x = db.body[date]; if(x){ delete x.weight; if(!Object.keys(x).length) delete db.body[date]; save(); } }, step:.1, major:.5, last:lastBody('weight',date), start:75, max:250, size:60})}
   <div class="px" style="padding-top:10px">${scale('energy','精力',1,5)}${scale('sore','腿酸',0,4)}
     <div class="li"><label class="grow row">腰围 cm<input class="num" aria-label="腰围 cm" inputmode="decimal" value="${b.waist??''}" placeholder="${lastBody('waist',date)??'–'}" style="width:64px;height:44px;margin-left:14px" onchange="setBody('waist',this.value.replace(/[,，。]/,'.'))"></label><button class="row" style="gap:12px;height:44px" role="switch" aria-checked="${!!b.oily}" onclick="setBody('oily',${!b.oily})">吃得油<span class="ck ${b.oily?'on':''}">${ic(I.ck,16,2.2)}</span></button></div>
-    <input class="line" value="${esc(b.note||'')}" placeholder="备注" aria-label="备注" onchange="setBody('note',this.value)"></div>`;
+    <input class="line" value="${esc(b.note||'')}" placeholder="备注" aria-label="备注" onchange="setBody('note',this.value)">
+    <button class="li" onclick="importHealth()"><span class="grow">从健康导入</span>${arr}</button></div>`;
 }
 function setBody(k, v){
   const b = Object.assign({}, db.body[curDate]);
@@ -947,6 +949,76 @@ function setBody(k, v){
   if(Object.keys(b).length) db.body[curDate]=b; else delete db.body[curDate];
   save(); render();
 }
+
+// ---------- 从苹果健康导入：快捷指令把睡眠和体重复制成分段文字，这里读剪贴板 ----------
+const H_KEYS = ['睡眠开始','睡眠结束','睡眠类型','体重时间','体重'];
+let hRows = [];
+function hTime(s){ // 2026-12-24 00:40、2026/12/24 上午12:40、2026年12月24日 下午11:20、ISO 都认
+  const d = s.match(/(\d{4})\D{1,3}(\d{1,2})\D{1,3}(\d{1,2})/), t = s.match(/(\d{1,2}):(\d{2})/); if(!d||!t) return null;
+  if(/T[\d:.]+Z$/.test(s)){ const z = new Date(s); return isNaN(z) ? null : z; }
+  let h = +t[1]; const pm = /下午|晚上|傍晚|PM/i.test(s), am = /上午|凌晨|清晨|早上|AM/i.test(s);
+  if(pm && h<12) h += 12; if(am && h===12) h = 0;
+  const r = new Date(+d[1], d[2]-1, +d[3], h, +t[2]); return isNaN(r) ? null : r;
+}
+function parseHealth(text){
+  const sec = {}; let k = null;
+  for(const raw of String(text||'').replace(/[\u202f\u00a0\u200e]/g,' ').split(/\r?\n/)){
+    const l = raw.trim(), h = l.replace(/[:：]$/,''); if(!l) continue;
+    if(H_KEYS.includes(h)){ k = h; sec[k] = sec[k]||[]; } else if(k) sec[k].push(l);
+  }
+  if(!('睡眠开始' in sec) && !('体重' in sec)) return {err:'剪贴板里没有健康数据'};
+  const [st, en, ty, wt, wv] = H_KEYS.map(x=>sec[x]||[]), out = {};
+  if(st.length!==en.length || (ty.length && ty.length!==st.length) || wt.length!==wv.length) return {err:'数据没对齐，检查快捷指令里的变量'};
+  let seg = st.map((x,i)=>({a:hTime(x), b:hTime(en[i]), t:ty[i]||''}));
+  if(seg.some(x=>!x.a||!x.b) || wt.some(x=>!hTime(x))) return {err:'日期认不出，检查快捷指令里的日期格式'};
+  const bedOnly = x => /卧床|在床|in ?bed/i.test(x.t);
+  seg = seg.filter(x=>x.b>x.a && !/清醒|awake/i.test(x.t));
+  if(seg.some(x=>!bedOnly(x))) seg = seg.filter(x=>!bedOnly(x)); // 有真正的睡眠记录就不用“卧床”
+  seg.sort((x,y)=>x.a-y.a);
+  const nights = [];
+  for(const x of seg){ const l = nights[nights.length-1]; if(l && x.a-l.b<=90*6e4) l.b = new Date(Math.max(l.b,x.b)); else nights.push({a:x.a,b:x.b}); }
+  const hm = d => String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  for(const n of nights){ const len = n.b-n.a, d = ymd(n.b); if(len<2.5*36e5 || len>16*36e5) continue; // 午睡不算
+    out[d] = out[d]||{}; if(!out[d].len || len>out[d].len) Object.assign(out[d], {len, bed:hm(n.a), wake:hm(n.b)}); }
+  wt.map((x,i)=>{ const m = wv[i].replace(',','.').match(/\d+(\.\d+)?/); let v = m ? +m[0] : 0;
+    if(/磅|lb/i.test(wv[i])) v *= .45359; else if(/斤/.test(wv[i]) && !/公斤/.test(wv[i])) v /= 2;
+    return {t:hTime(x), v:Math.round(v*10)/10}; }).sort((x,y)=>x.t-y.t).forEach(({t,v})=>{ // 一天称几次，取最早的
+      const d = ymd(t); if(v>=30 && v<=250){ out[d] = out[d]||{}; if(out[d].weight==null) out[d].weight = v; } });
+  return {days:out};
+}
+async function importHealth(){
+  let text = ''; try { text = await navigator.clipboard.readText(); } catch(e){}
+  showHealth(text);
+}
+function showHealth(text){
+  const r = parseHealth(text); hRows = [];
+  if(r.err) return openSheet('从健康导入', `<p class="mut">${r.err}</p><textarea class="ta" placeholder="也可以粘贴到这里" aria-label="粘贴健康数据" oninput="if(this.value.trim())showHealth(this.value)"></textarea>
+    <button class="o w1" style="margin-top:12px" onclick="healthHelp()">设置快捷指令</button>`, '关闭');
+  for(const d of Object.keys(r.days).sort().reverse()){
+    const x = r.days[d], b = db.body[d]||{};
+    if(x.bed && !(b.bed===x.bed && b.wake===x.wake)){ const old = b.bed||b.wake; hRows.push({d, set:{bed:x.bed,wake:x.wake}, on:!old, t:`${md(d)} 睡眠`, v:`${x.bed}–${x.wake}`, old:old?`${b.bed||'—'}–${b.wake||'—'}`:''}); }
+    if(x.weight!=null && b.weight!==x.weight){ const l = lastBody('weight', d), odd = l && Math.abs(x.weight-l)>l*.1; // 和上次差太多，默认不选
+      hRows.push({d, set:{weight:x.weight}, on:b.weight==null&&!odd, t:`${md(d)} 体重`, v:`${x.weight} kg`, old:b.weight!=null?`${b.weight} kg`:''}); }
+  }
+  if(!hRows.length) return openSheet('从健康导入', `<p class="mut">${Object.keys(r.days).length?'都已经记过了':'没有这几天的睡眠和体重'}</p>`, '关闭');
+  drawHealth();
+}
+function drawHealth(){
+  const n = hRows.filter(x=>x.on).length, top = ($('#sheet .in')||{}).scrollTop||0;
+  openSheet('从健康导入', `${hRows.map((x,i)=>`<button class="li" style="min-height:62px" role="checkbox" aria-checked="${x.on}" onclick="hRows[${i}].on=!hRows[${i}].on;drawHealth()"><span class="grow">${x.t}<span class="lab num">${x.v}${x.old?`，已填 ${x.old}`:''}</span></span><span class="ck ${x.on?'on':''}">${ic(I.ck,17,2.2)}</span></button>`).join('')}
+    <button class="y w1 num" style="margin-top:14px" ${n?'':'disabled'} onclick="saveHealth()">导入 ${n} 项</button>`, '取消');
+  $('#sheet .in').scrollTop = top;
+}
+function saveHealth(){
+  const old = JSON.stringify(db.body), on = hRows.filter(x=>x.on);
+  on.forEach(x=>{ db.body[x.d] = Object.assign({}, db.body[x.d], x.set); });
+  save(); closeSheet(); toast(`已导入 ${on.length} 项`, ()=>{ db.body = JSON.parse(old); });
+}
+function healthHelp(){
+  openSheet('设置快捷指令', `<ul>${['打开「快捷指令」，新建一个','加「查找健康样本」：类型选睡眠，开始日期在过去 7 天内，按开始日期排序','再加一个「查找健康样本」：类型选体重，其他一样','加「文本」，粘贴下面的模板，在每个标题下面插入健康样本：开始和时间选「开始日期」，结束选「结束日期」，类型和体重选「值」','加「拷贝至剪贴板」'].map((x,i)=>`<li class="row" style="align-items:flex-start"><span class="mut num" style="width:28px;flex:none">${i+1}</span><span>${x}</span></li>`).join('')}</ul>
+    <button class="y w1" style="margin-top:8px" onclick="copyTpl(this)">复制模板</button>`, '关闭');
+}
+async function copyTpl(b){ try { await navigator.clipboard.writeText(H_KEYS.join('\n\n')+'\n'); b.textContent = '已复制'; } catch(e){ b.textContent = '复制失败'; } }
 
 // ---------- 趋势 ----------
 const md = s => `${+s.slice(5,7)}月${+s.slice(8)}日`;
